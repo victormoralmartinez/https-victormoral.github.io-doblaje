@@ -62,7 +62,7 @@ main{padding:28px 0 64px}
 .card .meta{font-size:13px;color:var(--muted);margin:2px 0 0}
 
 .cover{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:var(--panel);isolation:isolate}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .cover .art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff}
 .cover .art::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px)}
 .cover .art .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;font-weight:600}
@@ -171,7 +171,8 @@ dl.tech dd{margin:0;font-size:14px;min-width:0;overflow-wrap:anywhere}
 <footer>
   <div class="wrap">
     <p>Filmografía y datos de reparto: <a href="https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=187599" target="_blank" rel="noopener">ficha de Víctor Moral en eldoblaje.com</a>. El año que aparece en cada carátula es el de la ficha de eldoblaje.com; el estreno original se indica en la ficha técnica.</p>
-    <p>Sinopsis y datos técnicos resumidos a partir de las páginas oficiales de las plataformas y de bases de datos de cine y televisión. Las carátulas son diseños propios: en cada ficha puedes subir la portada oficial desde tu dispositivo.</p>
+    <p>Sinopsis y datos técnicos resumidos a partir de las páginas oficiales de las plataformas y de bases de datos de cine y televisión.</p>
+    <p>Carteles servidos por <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a>. Este sitio usa la API de TMDB, pero TMDB no lo respalda ni lo certifica. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </div>
 </footer>
 
@@ -216,15 +217,15 @@ var DATA = [
    credits:[["Creación","Haley Z. Boston"],["Producción ejecutiva","Matt y Ross Duffer"],["Reparto","Camila Morrone, Adam DiMarco, Jennifer Jason Leigh"]],
    synopsis:"Rachel está a punto de casarse con Nicky y, a medida que se acerca el día, tiene el presentimiento cada vez más angustioso de que algo espantoso va a ocurrir en su boda.",
    roles:[{c:"Voces adicionales",a:null}] },
- { id:"profe", title:"El profe", orig:"Recalé (por confirmar)", kind:"serie", format:"Serie",
-   year:2026, dub:2026, platform:null, country:null, runtime:null, genres:[],
-   credits:[],
-   synopsis:null,
+ { id:"profe", title:"El profe", orig:"Recalé", kind:"serie", format:"Serie",
+   year:2026, dub:2026, platform:"Netflix", country:"Francia", runtime:"8 episodios", genres:["Comedia","Crimen"], release:"23 de abril de 2026",
+   credits:[["Creación","François Uzan"],["Reparto","Alexandre Kominek, Laurence Arné, Leslie Medina, Joséphine de Meaux"]],
+   synopsis:"Eddy, un delincuente de poca monta con un talento enorme para las matemáticas, se libra de la cárcel a cambio de infiltrarse como profesor en un instituto, donde debe descubrir quién es un criminal importante.",
    roles:[{c:"Voces adicionales",a:null}] },
- { id:"celo", title:"Temporada de celo", orig:null, kind:"otro", format:"Por clasificar",
-   year:null, dub:2026, platform:null, country:null, runtime:null, genres:[],
-   credits:[],
-   synopsis:null,
+ { id:"celo", title:"Temporada de celo", orig:"Mating Season", kind:"animacion", format:"Serie animada para adultos",
+   year:2026, dub:2026, platform:"Netflix", country:"Estados Unidos", runtime:"10 episodios", genres:["Animación","Comedia"], release:"22 de mayo de 2026",
+   credits:[["Creación","Nick Kroll, Andrew Goldberg, Mark Levin y Jennifer Flackett"],["Reparto original","Nick Kroll, June Diane Raphael, Zach Woods, Sabrina Jalees"]],
+   synopsis:"Comedia de animación para adultos, de los creadores de «Big Mouth», sobre el amor, el sexo y las relaciones de pareja protagonizada por animales.",
    roles:[{c:"Voces adicionales",a:null}] },
  { id:"cuatro", title:"Las cuatro estaciones", season:"2ª temporada", orig:"The Four Seasons", kind:"serie", format:"Serie de TV",
    year:2026, dub:2026, platform:"Netflix", country:"Estados Unidos", runtime:"8 episodios", genres:["Comedia","Drama"], release:"28 de mayo de 2026",
@@ -278,6 +279,29 @@ var DATA = [
    roles:[{c:"Voces adicionales",a:null}] }
 ];
 
+/* Carteles servidos por TMDB (image.tmdb.org). Solo se guarda la referencia, no la imagen. [ruta, tipo, id] */
+var TMDB = {
+ remesa:["/zoHUA0rAnW382ZMKYKnBKooKymC.jpg","tv",105971],
+ schumacher:["/tTup4U76sGi5om7BUiMYwKWHvvl.jpg","movie",1752355],
+ shelter:["/kOsqd5jFZ0p3O8Z0k0VQvBW2neW.jpg","movie",1290821],
+ senna:["/3WMHCcYR2pVWyc85h3kLev20nbk.jpg","tv",211039],
+ accused:["/aNkYvln58BJoNyBUvig417HJWZQ.jpg","tv",202097],
+ algoterrible:["/6a89uiHWkYE2DQvZfTAP8HrzGUT.jpg","tv",259265],
+ profe:["/ieFwnQWpI1XYIiYMTFMYNH3ny09.jpg","tv",287978],
+ celo:["/5Pn7R2TtLka8OjsgtxAq4H2apjJ.jpg","tv",290295],
+ cuatro:["/9Jz395MIUXyuglZQj8B98KGYUDs.jpg","tv",243316],
+ "72horas":["/enkyq1gVdQqWaCyAFjFIxjlKvNW.jpg","movie",949838],
+ susurran:["/63n3rBWRs9Bvlo0nJ8oP2ayuusA.jpg","movie",860508],
+ mha:["/jd3miN11YtgoWH6sZQmLskEBuUd.jpg","tv",65930],
+ trabajo:["/vxXNPQjCZkdTWmXZEkgxVVrftex.jpg","tv",289517],
+ hidden:["/wqwDKolEd9lhrPGWwqTCpwJc2aT.jpg","movie",457332],
+ juego:["/f9DEQQTeNPLBQvy40AGdcoD3hGE.jpg","movie",910571],
+ hilda:["/i7ULKv4jLSohXDRpKSYTXF2ZYIV.jpg","tv",82456],
+ fleishman:["/92IONu231B2HF9WZpQvqxYacw3K.jpg","tv",156401],
+ ojo:["/3ZcJetFxd8fwJ1I5xsLHCMTAKQo.jpg","tv",88329]
+};
+function tmdbPage(id){var t=TMDB[id];return t?"https://www.themoviedb.org/"+t[1]+"/"+t[2]+"?language=es-ES":null}
+
 /* Enlaces a la página oficial o ficha de cada producción (el cartel se ve en origen) */
 var LINKS = {
  remesa:["Ver en Disney+","https://ondisneyplus.disney.com/show/star-wars-the-bad-batch-season-2"],
@@ -325,7 +349,8 @@ function coverHTML(p, big){
   var bg = 'linear-gradient(160deg,hsl('+h1+' 55% 30%),hsl('+h2+' 60% 14%))';
   var t = p.title;
   var size = t.length>26 ? 0.78 : t.length>14 ? 0.92 : 1.1;
-  return '<div class="cover" style="background:'+bg+'">'+badge+
+  var poster = TMDB[p.id] ? '<img src="https://image.tmdb.org/t/p/'+(big?'w500':'w342')+TMDB[p.id][0]+'" alt="Cartel de '+esc(p.title)+'" loading="lazy" onerror="this.remove()">' : '';
+  return '<div class="cover" style="background:'+bg+'">'+badge+poster+
     '<div class="art"><span class="k">'+esc(KIND_LABEL[p.kind])+'</span>'+
     '<span class="t" style="font-size:calc(clamp(24px,3.2vw,34px)*'+size+')">'+esc(t)+'</span>'+
     '<span class="y">'+(p.season?esc(p.season)+' · ':'')+(p.dub||"")+'</span></div></div>';
@@ -381,6 +406,7 @@ function openSheet(id){
     '<button class="close" type="button" id="closeBtn" aria-label="Cerrar ficha">×</button>'+
     '<div class="sheet-grid"><div class="side">'+coverHTML(p,true)+
       (LINKS[p.id]?'<a class="mini" style="text-decoration:none;color:var(--text);text-align:center" href="'+LINKS[p.id][1]+'" target="_blank" rel="noopener">'+esc(LINKS[p.id][0])+' ↗</a>':'')+
+      (tmdbPage(p.id)?'<a class="mini" style="text-decoration:none;color:var(--text);text-align:center" href="'+tmdbPage(p.id)+'" target="_blank" rel="noopener">Ficha en TMDB ↗</a>':'')+
       '<div class="tools"><button class="mini" type="button" id="upBtn">Subir portada</button>'+
       (storeGet("vm-cover-"+p.id)?'<button class="mini" type="button" id="rmBtn">Quitar</button>':'')+
       '<input type="file" id="fileIn" accept="image/*" hidden></div></div>'+
