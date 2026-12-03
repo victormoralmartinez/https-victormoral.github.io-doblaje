@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Víctor Moral Doblaje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Sala de doblaje: carbón cálido, texto hueso, un solo acento bermellón. Rejilla de carátulas + ficha en panel lateral. */
+  --bg:#0f1012;
+  --panel:#17181b;
+  --panel-2:#1e2024;
+  --line:#2c2e33;
+  --text:#ece7df;
+  --muted:#9d9b97;
+  --accent:#ff5a36;
+  --font-display:'Anton','Impact','Arial Narrow',sans-serif;
+  --font-body:'Instrument Sans','Segoe UI',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+header.top{border-bottom:1px solid var(--line);padding:36px 0 28px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(44px,8vw,92px);line-height:.95;letter-spacing:.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.logo{display:block;width:min(460px,100%);height:auto;margin:0 0 4px -8px}
+.lede{max-width:62ch;color:var(--muted);margin:14px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:26px 0 0;padding:0;list-style:none}
+.stats li{display:flex;flex-direction:column}
+.stats b{font-family:var(--font-display);font-weight:400;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted);margin-top:4px}
+
+.controls{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.controls .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-top:12px;padding-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+.chip:hover{color:var(--text);border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#14100e;font-weight:600}
+.spacer{flex:1 1 20px}
+.field{display:flex;gap:8px;align-items:center}
+.field select,.field input{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+.field input{width:200px}
+.field label{font-size:13px;color:var(--muted)}
+
+main{padding:28px 0 64px}
+.count{color:var(--muted);font-size:14px;margin:0 0 18px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 18px}
+.card{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .cover{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover .cover,.card:focus-visible .cover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.card h2{font-size:16px;font-weight:600;margin:0;line-height:1.25;text-wrap:balance}
+.card .meta{font-size:13px;color:var(--muted);margin:2px 0 0}
+
+.cover{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:var(--panel);isolation:isolate}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff}
+.cover .art::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px)}
+.cover .art .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;font-weight:600}
+.cover .art .t{font-family:var(--font-display);text-transform:uppercase;line-height:.98;font-size:clamp(24px,3.2vw,34px);text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.cover .art .y{font-size:12px;opacity:.85;font-variant-numeric:tabular-nums}
+.badge{position:absolute;top:10px;right:10px;background:rgba(15,16,18,.78);color:var(--text);font-size:11px;padding:3px 8px;border-radius:999px;z-index:2;font-weight:600}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);font-size:13px}
+footer p{max-width:80ch;margin:0 0 8px}
+
+/* ficha */
+.scrim{position:fixed;inset:0;background:rgba(5,5,6,.72);z-index:20;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:4vh 16px}
+.scrim.open{display:flex}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:12px;width:100%;max-width:880px;position:relative;margin:auto 0}
+.sheet .close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel-2);cursor:pointer;font-size:20px;line-height:1;z-index:3}
+.sheet .close:hover{border-color:var(--muted)}
+.sheet-grid{display:grid;grid-template-columns:240px 1fr;gap:28px;padding:28px}
+.side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.side .tools{display:flex;flex-wrap:wrap;gap:8px}
+.mini{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.mini:hover{border-color:var(--muted)}
+.body{min-width:0}
+.body h3.title{font-family:var(--font-display);font-weight:400;font-size:clamp(30px,4.6vw,46px);line-height:1;text-transform:uppercase;margin:4px 40px 4px 0;text-wrap:balance}
+.orig{color:var(--muted);margin:0 0 14px;font-style:italic}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:0;list-style:none}
+.tags li{font-size:12px;border:1px solid var(--line);padding:3px 10px;border-radius:999px;color:var(--muted)}
+.tags li.hot{border-color:var(--accent);color:var(--accent)}
+.sec{margin:0 0 22px}
+.sec h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:600}
+.sec p{margin:0;max-width:62ch}
+dl.tech{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0}
+dl.tech dt{color:var(--muted);font-size:14px}
+dl.tech dd{margin:0;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.roles{width:100%;border-collapse:collapse;font-size:14px}
+.roles th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:0 10px 6px 0;border-bottom:1px solid var(--line)}
+.roles td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.roles tr:last-child td{border-bottom:0}
+.roles .none{color:var(--muted)}
+.pending{color:var(--muted);font-style:italic}
+
+@media (max-width:680px){
+  .sheet-grid{grid-template-columns:1fr;padding:20px}
+  .side{max-width:220px}
+  .field input{width:100%}
+  .field.search{flex:1 1 100%}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 12px}
+}
+@media (prefers-reduced-motion:reduce){.card .cover{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1 class="sr">Víctor Moral, actor de doblaje</h1>
+    <svg class="logo" viewBox="0 0 640 220" aria-hidden="true" focusable="false">
+      <g transform="translate(34 24)" fill="none" stroke="#ff5a36" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="50" y="10" width="60" height="96" rx="30" fill="#ff5a36" stroke="none"/>
+        <g stroke="#0f1012" stroke-width="4">
+          <line x1="58" y1="38" x2="102" y2="38"/><line x1="55" y1="54" x2="105" y2="54"/>
+          <line x1="55" y1="70" x2="105" y2="70"/><line x1="58" y1="86" x2="102" y2="86"/>
+        </g>
+        <path d="M36 70 v8 a44 44 0 0 0 88 0 v-8"/>
+        <line x1="80" y1="122" x2="80" y2="150"/><line x1="54" y1="152" x2="106" y2="152"/>
+        <g stroke-width="6"><path d="M138 44 a38 38 0 0 1 0 52"/><path d="M152 30 a60 60 0 0 1 0 80" opacity=".6"/></g>
+      </g>
+      <g font-family="Anton, Impact, 'Arial Narrow', sans-serif" fill="#ece7df">
+        <text x="236" y="102" font-size="70" letter-spacing="3">VÍCTOR</text>
+        <text x="236" y="164" font-size="70" letter-spacing="3" fill="#ff5a36">MORAL</text>
+      </g>
+      <text x="238" y="195" font-family="'Instrument Sans','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="5.5" fill="#9d9b97">ACTOR DE DOBLAJE</text>
+    </svg>
+    <p class="lede">Catálogo de películas, series, documentales y animación en las que ha prestado su voz. Pulsa una producción para ver su ficha técnica, la sinopsis, el personaje y el intérprete original.</p>
+    <ul class="stats" id="stats"></ul>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="chips" id="kindChips" role="group" aria-label="Filtrar por tipo"></div>
+    <span class="spacer"></span>
+    <div class="field"><label for="yearSel">Año</label>
+      <select id="yearSel"><option value="">Todos</option></select></div>
+    <div class="field"><label for="platSel">Plataforma</label>
+      <select id="platSel"><option value="">Todas</option></select></div>
+    <div class="field"><label for="sortSel">Orden</label>
+      <select id="sortSel">
+        <option value="dub">Más recientes</option>
+        <option value="az">Título A–Z</option>
+        <option value="old">Más antiguas</option>
+      </select></div>
+    <div class="field search"><label for="q" class="sr" style="position:absolute;left:-9999px">Buscar</label>
+      <input id="q" type="search" placeholder="Buscar título, personaje o actor"></div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No hay producciones con estos filtros.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Filmografía y datos de reparto: <a href="https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=187599" target="_blank" rel="noopener">ficha de Víctor Moral en eldoblaje.com</a>. El año que aparece en cada carátula es el de la ficha de eldoblaje.com; el estreno original se indica en la ficha técnica.</p>
+    <p>Sinopsis y datos técnicos resumidos a partir de las páginas oficiales de las plataformas y de bases de datos de cine y televisión. Las carátulas son diseños propios: en cada ficha puedes subir la portada oficial desde tu dispositivo.</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div>
+</div>
+
+<script>
+var PROFILE_URL = "https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=187599";
+
+/* kind: pelicula | serie | documental | animacion | otro
+   dub = año en la ficha de eldoblaje.com; year = estreno original
+   roles: a = null cuando eldoblaje.com marca al intérprete como desconocido (voces adicionales) */
+var DATA = [
+ { id:"remesa", title:"La remesa mala", season:"2ª temporada", orig:"Star Wars: The Bad Batch", kind:"animacion", format:"Serie animada",
+   year:2023, dub:2022, platform:"Disney+", country:"Estados Unidos", runtime:"16 episodios", genres:["Ciencia ficción","Acción","Animación"],
+   credits:[["Desarrollo","Jennifer Corbett"],["Producción","Lucasfilm Animation"]],
+   synopsis:"Han pasado meses desde los sucesos de Kamino y el Lote Malo, el escuadrón de clones modificados genéticamente, sigue abriéndose camino por una galaxia dominada por el Imperio tras la caída de la República.",
+   roles:[{c:"Soldado clon 4 (2x02)",a:"Dee Bradley Baker"}] },
+ { id:"schumacher", title:"Schumacher 94: nace una leyenda", orig:"Schumacher ’94 – Die Geburt einer Legende", kind:"documental", format:"Documental",
+   year:2026, dub:2026, platform:"Netflix", country:"Alemania", runtime:"1 h 47 min", genres:["Documental","Deporte","Fórmula 1"], release:"2 de octubre de 2026",
+   credits:[["Dirección","Christin Freitag"],["Producción","Leonine Documentaries"]],
+   synopsis:"El documental revisa la temporada 1994 de Fórmula 1, en la que Michael Schumacher ganó su primer Mundial con Benetton: las victorias, las polémicas que rodearon al equipo, la tragedia de Imola y un campeonato decidido en el último momento.",
+   roles:[{c:"David Brabham",a:"David Brabham"},{c:"Jolyon Palmer",a:"Jolyon Palmer"},{c:"Voces adicionales",a:null}] },
+ { id:"shelter", title:"Shelter: el protector", orig:"Shelter", kind:"pelicula", format:"Película",
+   year:2026, dub:2026, platform:"Cines", country:"Estados Unidos", runtime:"1 h 47 min", genres:["Acción","Thriller"], release:"30 de enero de 2026",
+   credits:[["Dirección","Ric Roman Waugh"],["Guion","Ward Parry"],["Reparto","Jason Statham, Bill Nighy, Naomi Ackie, Bodhi Rae Breathnach"],["Productora","Black Bear Pictures"]],
+   synopsis:"Un hombre solitario que vive aislado en una isla junto al mar salva a una niña de ahogarse durante una tormenta. Sin quererlo, ese gesto desencadena una cadena de violencia y le obliga a enfrentarse a las decisiones de su pasado.",
+   roles:[{c:"Portero",a:"Sofian Francis"}] },
+ { id:"senna", title:"Senna", orig:"Senna", kind:"serie", format:"Miniserie",
+   year:2024, dub:2024, platform:"Netflix", country:"Brasil / Estados Unidos", runtime:"6 episodios", genres:["Drama","Biográfico","Deporte"], release:"29 de noviembre de 2024",
+   credits:[["Creación","Vicente Amorim"],["Producción","Gullane Entretenimento"],["Reparto","Gabriel Leone, Matt Mella, Patrick Kennedy"]],
+   synopsis:"Ficción sobre la vida y la carrera de Ayrton Senna, desde sus primeros pasos en la Fórmula Ford en Inglaterra hasta el trágico accidente de Imola, con sus rivalidades, su vida personal y la gloria en la Fórmula 1.",
+   roles:[{c:"Martin Brundle",a:"Charlie Hamblett"},{c:"Rubens Barrichello",a:"Joao Maestri"},{c:"Voces adicionales",a:null}] },
+ { id:"accused", title:"Accused (2023)", season:"1ª temporada", orig:"Accused", kind:"serie", format:"Serie antológica",
+   year:2023, dub:2023, platform:"Fox", country:"Estados Unidos", runtime:"15 episodios · 44 min", genres:["Drama","Crimen","Judicial"], release:"22 de enero de 2023",
+   credits:[["Desarrollo","Howard Gordon"],["Basada en","la serie británica de Jimmy McGovern"]],
+   synopsis:"Cada episodio abre en un tribunal con un acusado cuyo delito no conocemos. Después el relato vuelve atrás para contar, desde su punto de vista, cómo una persona corriente acabó allí, una mala decisión tras otra.",
+   roles:[{c:"Fiscal Halloway (1x15)",a:"Matthew Tissi"}] },
+ { id:"algoterrible", title:"Algo terrible está a punto de suceder", orig:"Something Very Bad Is Going to Happen", kind:"serie", format:"Miniserie",
+   year:2026, dub:2026, platform:"Netflix", country:"Estados Unidos", runtime:"8 episodios", genres:["Terror","Suspense","Drama"], release:"26 de marzo de 2026",
+   credits:[["Creación","Haley Z. Boston"],["Producción ejecutiva","Matt y Ross Duffer"],["Reparto","Camila Morrone, Adam DiMarco, Jennifer Jason Leigh"]],
+   synopsis:"Rachel está a punto de casarse con Nicky y, a medida que se acerca el día, tiene el presentimiento cada vez más angustioso de que algo espantoso va a ocurrir en su boda.",
+   roles:[{c:"Voces adicionales",a:null}] },
+ { id:"profe", title:"El profe", orig:"Recalé (por confirmar)", kind:"serie", format:"Serie",
+   year:2026, dub:2026, platform:null, country:null, runtime:null, genres:[],
+   credits:[],
+   synopsis:null,
+   roles:[{c:"Voces adicionales",a:null}] },
+ { id:"celo", title:"Temporada de celo", orig:null, kind:"otro", format:"Por clasificar",
+   year:null, dub:2026, platform:null, country:null, runtime:null, genres:[],
+   credits:[],
+   synopsis:null,
+   roles:[{c:"Voces adicionales",a:null}] },
+ { id:"cuatro", title:"Las cuatro estaciones", season:"2ª temporada", orig:"The Four Seasons", kind:"serie", format:"Serie de TV",
+   year:2026, dub:2026, platform:"Netflix", country:"Estados Unidos", runtime:"8 episodios", genres:["Comedia","Drama"], release:"28 de mayo de 2026",
+   credits:[["Creación","Tina Fey, Lang Fisher y Tracey Wigfield"],["Reparto","Tina Fey, Will Forte, Colman Domingo, Kerri Kenney-Silver"],["Basada en","la película de 1981"]],
+   synopsis:"Tras la muerte de Nick, el grupo de amigos retoma sus escapadas a lo largo del año, esta vez con Italia como destino, y se pregunta cómo seguir adelante sin él.",
+   roles:[{c:"Voces adicionales",a:null}] },
+ { id:"72horas", title:"72 horas", orig:"72 Hours", kind:"pelicula", format:"Película",
+   year:2026, dub:2026, platform:"Netflix", country:"Estados Unidos", runtime:"1 h 42 min", genres:["Comedia"], release:"24 de julio de 2026",
+   credits:[["Dirección","Tim Story"],["Reparto","Kevin Hart, Marcello Hernández, Mason Gooding, Teyana Taylor"]],
+   synopsis:"Un ejecutivo de publicidad de 40 años, con la carrera estancada, es añadido por error a un chat de veinteañeros y acaba en una despedida de soltero en Miami para intentar salvar su trabajo.",
+   roles:[{c:"Voces adicionales",a:null}] },
+ { id:"susurran", title:"Susurran tu nombre", orig:"The Whisper Man", kind:"pelicula", format:"Película",
+   year:2026, dub:2026, platform:"Netflix", country:"Estados Unidos", runtime:"1 h 51 min", genres:["Thriller","Crimen","Drama"], release:"28 de agosto de 2026",
+   credits:[["Dirección","James Ashcroft"],["Guion","Ben Jacoby y Chase Palmer"],["Basada en","la novela de Alex North (2019)"],["Reparto","Robert De Niro, Michelle Monaghan, Adam Scott"],["Producción","AGBO"]],
+   synopsis:"Un detective vuelve a una investigación que creía cerrada cuando surge un posible imitador de un asesino en serie y empieza a temer que aquella historia nunca terminó de verdad.",
+   roles:[{c:"Voces adicionales",a:null}] },
+ { id:"mha", title:"My Hero Academia", season:"6ª temporada", orig:"Boku no Hero Academia", kind:"animacion", format:"Anime",
+   year:2022, dub:2026, platform:"Crunchyroll", country:"Japón", runtime:"25 episodios", genres:["Anime","Acción","Superhéroes"], release:"1 de octubre de 2022",
+   credits:[["Obra original","Kōhei Horikoshi"],["Arcos","Guerra de Liberación Paranormal y Héroe Oscuro"]],
+   synopsis:"Con Tomura Shigaraki al frente, el antiguo Ejército de Liberación pasa a ser el Frente de Liberación Paranormal. Los alumnos se unen a los héroes profesionales en una guerra abierta contra los villanos.",
+   roles:[{c:"Voces adicionales",a:null}] },
+ { id:"trabajo", title:"Un trabajo maldito", orig:"Kkul-alba", kind:"serie", format:"Serie",
+   year:2026, dub:2026, platform:"Netflix", country:"Corea del Sur", runtime:"≈ 40 min por episodio", genres:["Ciencia ficción","Fantasía","Suspense"],
+   credits:[["Reparto","Lee Jae-wook, Go Min-si, Lee Hee-jun"]],
+   synopsis:"Hyuk-jun, ahogado en deudas, entra a trabajar en una agencia de empleo que promete mucho dinero por pocas horas. Pero la agencia que dirige el misterioso Señor S no es como las demás, y sus encargos se parecen a pesadillas.",
+   roles:[{c:"Voces adicionales",a:null}] },
+ { id:"hidden", title:"Hidden Strike", orig:"Hidden Strike", kind:"pelicula", format:"Película",
+   year:2023, dub:2023, platform:"Netflix", country:"China / Estados Unidos", runtime:"1 h 42 min", genres:["Acción","Aventuras","Comedia"], release:"28 de julio de 2023",
+   credits:[["Dirección","Scott Waugh"],["Guion","Arash Amel"],["Reparto","Jackie Chan, John Cena, Pilou Asbæk, Chunrui Ma"]],
+   synopsis:"Dos exsoldados de fuerzas especiales deben escoltar a un grupo de civiles por la «Autopista de la Muerte» de Bagdad hasta la Zona Verde, y descubren que el ataque que sufren esconde un robo millonario de petróleo.",
+   roles:[{c:"Voces adicionales",a:null}] },
+ { id:"juego", title:"Juego limpio", orig:"Fair Play", kind:"pelicula", format:"Película",
+   year:2023, dub:2023, platform:"Netflix", country:"Estados Unidos", runtime:"1 h 53 min", genres:["Thriller","Drama"], release:"6 de octubre de 2023",
+   credits:[["Dirección y guion","Chloe Domont"],["Reparto","Phoebe Dynevor, Alden Ehrenreich, Eddie Marsan"],["Festival","Sundance 2023"]],
+   synopsis:"Un ascenso inesperado en un despiadado fondo de inversión lleva al límite la relación de una pareja de recién prometidos y amenaza con deshacer mucho más que su compromiso.",
+   roles:[{c:"Voces adicionales",a:null}] },
+ { id:"hilda", title:"Hilda", season:"3ª temporada", orig:"Hilda", kind:"animacion", format:"Serie animada",
+   year:2023, dub:2023, platform:"Netflix", country:"Reino Unido / Canadá", runtime:"7 episodios y un especial de 70 min", genres:["Animación","Fantasía","Familiar"], release:"7 de diciembre de 2023",
+   credits:[["Creación","Luke Pearson, a partir de sus novelas gráficas"]],
+   synopsis:"Última temporada de las aventuras de Hilda, que deja atrás lo ocurrido en la película y se adentra en territorio nuevo, con hadas, criaturas del folclore nórdico y una estancia en el tranquilo pueblo de Tofoten.",
+   roles:[{c:"Sigmund",a:null},{c:"Voces adicionales",a:null}] },
+ { id:"fleishman", title:"Fleishman está en apuros", orig:"Fleishman Is in Trouble", kind:"serie", format:"Miniserie",
+   year:2022, dub:2023, platform:"Disney+ (FX en Hulu)", country:"Estados Unidos", runtime:"8 episodios", genres:["Drama","Comedia dramática"], release:"17 de noviembre de 2022",
+   credits:[["Creación","Taffy Brodesser-Akner, a partir de su novela"],["Dirección","Valerie Faris y Jonathan Dayton, entre otros"],["Reparto","Jesse Eisenberg, Claire Danes, Lizzy Caplan"]],
+   synopsis:"Toby Fleishman, un médico de 41 años recién divorciado, se lanza al mundo de las citas por aplicación con más éxito del que tuvo nunca, hasta que su exmujer desaparece y lo deja a cargo de los hijos.",
+   roles:[{c:"Voces adicionales",a:null}] },
+ { id:"ojo", title:"Ojo de Halcón", orig:"Hawkeye", kind:"serie", format:"Miniserie",
+   year:2021, dub:2021, platform:"Disney+", country:"Estados Unidos", runtime:"6 episodios", genres:["Superhéroes","Acción","Aventuras"], release:"24 de noviembre de 2021",
+   credits:[["Creación","Jonathan Igla"],["Producción","Marvel Studios"],["Reparto","Jeremy Renner, Hailee Steinfeld, Vera Farmiga"]],
+   synopsis:"En el Nueva York posterior al Blip, Clint Barton solo quiere volver con su familia por Navidad. Pero una amenaza de su pasado le obliga a aliarse con Kate Bishop, una arquera de 22 años y su mayor admiradora, para desmontar una conspiración criminal.",
+   roles:[{c:"Voces adicionales",a:null}] }
+];
+
+/* Enlaces a la página oficial o ficha de cada producción (el cartel se ve en origen) */
+var LINKS = {
+ remesa:["Ver en Disney+","https://ondisneyplus.disney.com/show/star-wars-the-bad-batch-season-2"],
+ schumacher:["Ver en Netflix","https://www.netflix.com/title/81916859"],
+ shelter:["Ver en Apple TV","https://tv.apple.com/us/movie/shelter/umc.cmc.3rzdwa40sl1nan40g9loyd4c3"],
+ senna:["Ver en Netflix","https://www.netflix.com/title/81068725"],
+ accused:["Ver ficha en Rotten Tomatoes","https://www.rottentomatoes.com/tv/accused_2022/s01"],
+ algoterrible:["Ver en Netflix","https://www.netflix.com/title/81667463"],
+ cuatro:["Ver en Netflix","https://www.netflix.com/title/81750702"],
+ "72horas":["Ver ficha en SensaCine","https://www.sensacine.com/peliculas/pelicula-1000021797/"],
+ susurran:["Ver ficha en SensaCine","https://www.sensacine.com/peliculas/pelicula-1000019559/"],
+ mha:["Ver ficha en MyAnimeList","https://myanimelist.net/anime/49918"],
+ trabajo:["Ver ficha en SensaCine","https://www.sensacine.com.mx/series/serie-1000002545/"],
+ hidden:["Ver en Netflix","https://www.netflix.com/title/81322579"],
+ juego:["Ver ficha en MUBI","https://mubi.com/films/364294"],
+ hilda:["Ver en Netflix","https://www.netflix.com/title/80115346"],
+ fleishman:["Ver en Disney+","https://www.disneyplus.com/en-pt/series/fleishman-is-in-trouble/6AsNBtsoTVn3"],
+ ojo:["Ver en Disney+","https://disneyplus.com/series/hawkeye/11Zy8m9Dkj5l"]
+};
+
+var KINDS = [["","Todo"],["pelicula","Películas"],["serie","Series"],["documental","Documentales"],["animacion","Animación"]];
+var KIND_LABEL = {pelicula:"Película",serie:"Serie",documental:"Documental",animacion:"Animación",otro:"Sin clasificar"};
+
+var state = {kind:"", year:"", plat:"", sort:"dub", q:""};
+var $ = function(s){return document.querySelector(s)};
+
+/* ----- utilidades ----- */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return Math.abs(h)}
+function storeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function storeSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function storeDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function fullTitle(p){return p.title+(p.season?" ("+p.season+")":"")}
+function rolesNamed(p){return p.roles.filter(function(r){return r.a}).length}
+
+/* ----- carátula generada o subida ----- */
+function coverHTML(p, big){
+  var custom = storeGet("vm-cover-"+p.id);
+  var badge = p.platform ? '<span class="badge">'+esc(p.platform.split(" (")[0])+'</span>' : "";
+  if(custom){
+    return '<div class="cover">'+badge+'<img src="'+custom+'" alt="Portada de '+esc(p.title)+'"></div>';
+  }
+  var h = hash(p.id), h1 = h%360, h2 = (h1+35+(h%50))%360;
+  var bg = 'linear-gradient(160deg,hsl('+h1+' 55% 30%),hsl('+h2+' 60% 14%))';
+  var t = p.title;
+  var size = t.length>26 ? 0.78 : t.length>14 ? 0.92 : 1.1;
+  return '<div class="cover" style="background:'+bg+'">'+badge+
+    '<div class="art"><span class="k">'+esc(KIND_LABEL[p.kind])+'</span>'+
+    '<span class="t" style="font-size:calc(clamp(24px,3.2vw,34px)*'+size+')">'+esc(t)+'</span>'+
+    '<span class="y">'+(p.season?esc(p.season)+' · ':'')+(p.dub||"")+'</span></div></div>';
+}
+
+/* ----- filtros ----- */
+function filtered(){
+  var q = norm(state.q);
+  var list = DATA.filter(function(p){
+    if(state.kind && p.kind!==state.kind) return false;
+    if(state.year && String(p.dub)!==state.year) return false;
+    if(state.plat && (p.platform||"").split(" (")[0]!==state.plat) return false;
+    if(q){
+      var hay = norm([p.title,p.orig,p.season,p.synopsis].concat(p.roles.map(function(r){return r.c+" "+(r.a||"")})).concat(p.credits.map(function(c){return c[1]})).join(" "));
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+  list.sort(function(a,b){
+    if(state.sort==="az") return a.title.localeCompare(b.title,"es");
+    var ya = a.dub||0, yb = b.dub||0;
+    if(state.sort==="old") return ya-yb || a.title.localeCompare(b.title,"es");
+    return yb-ya || a.title.localeCompare(b.title,"es");
+  });
+  return list;
+}
+
+function render(){
+  var list = filtered();
+  $("#grid").innerHTML = list.map(function(p){
+    var n = rolesNamed(p);
+    var meta = esc(p.format)+" · "+(p.dub||"s/f")+(n? " · "+n+(n===1?" personaje":" personajes"):"");
+    return '<button class="card" data-id="'+p.id+'" type="button" aria-label="Abrir ficha de '+esc(fullTitle(p))+'">'+
+      coverHTML(p)+'<div><h2>'+esc(fullTitle(p))+'</h2><p class="meta">'+meta+'</p></div></button>';
+  }).join("");
+  $("#empty").hidden = list.length>0;
+  $("#count").textContent = list.length===DATA.length ? list.length+" producciones" : list.length+" de "+DATA.length+" producciones";
+}
+
+/* ----- ficha ----- */
+var lastFocus = null;
+function openSheet(id){
+  var p = DATA.filter(function(x){return x.id===id})[0]; if(!p) return;
+  lastFocus = document.activeElement;
+  var tech = [["Tipo",p.format],["Título original",p.orig],["Estreno original",p.release||p.year],["Año en eldoblaje.com",p.dub],["Plataforma / emisión",p.platform],["País",p.country],["Duración",p.runtime]]
+    .concat(p.credits);
+  var techHTML = tech.filter(function(r){return r[1]}).map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join("");
+  var tags = '<li class="hot">'+esc(KIND_LABEL[p.kind])+'</li>'+p.genres.map(function(g){return '<li>'+esc(g)+'</li>'}).join("");
+  var roleRows = p.roles.map(function(r){
+    return '<tr><td>'+esc(r.c)+'</td><td>'+(r.a?esc(r.a):'<span class="none">Sin acreditar</span>')+'</td></tr>';
+  }).join("");
+  $("#sheet").innerHTML =
+    '<button class="close" type="button" id="closeBtn" aria-label="Cerrar ficha">×</button>'+
+    '<div class="sheet-grid"><div class="side">'+coverHTML(p,true)+
+      (LINKS[p.id]?'<a class="mini" style="text-decoration:none;color:var(--text);text-align:center" href="'+LINKS[p.id][1]+'" target="_blank" rel="noopener">'+esc(LINKS[p.id][0])+' ↗</a>':'')+
+      '<div class="tools"><button class="mini" type="button" id="upBtn">Subir portada</button>'+
+      (storeGet("vm-cover-"+p.id)?'<button class="mini" type="button" id="rmBtn">Quitar</button>':'')+
+      '<input type="file" id="fileIn" accept="image/*" hidden></div></div>'+
+    '<div class="body"><h3 class="title" id="sheetTitle">'+esc(p.title)+'</h3>'+
+      '<p class="orig">'+(p.season?esc(p.season)+(p.orig?' · ':''):'')+(p.orig?esc(p.orig):'')+'</p>'+
+      '<ul class="tags">'+tags+'</ul>'+
+      '<section class="sec"><h4>Sinopsis</h4>'+(p.synopsis?'<p>'+esc(p.synopsis)+'</p>':'<p class="pending">Sinopsis pendiente de confirmar.</p>')+'</section>'+
+      '<section class="sec"><h4>Mi intervención</h4><table class="roles"><thead><tr><th>Personaje interpretado</th><th>Actor o actriz original</th></tr></thead><tbody>'+roleRows+'</tbody></table></section>'+
+      '<section class="sec"><h4>Ficha técnica</h4><dl class="tech">'+techHTML+'</dl></section>'+
+      '<p class="meta" style="font-size:13px;color:var(--muted)"><a href="'+PROFILE_URL+'" target="_blank" rel="noopener">Ver filmografía completa en eldoblaje.com</a></p>'+
+    '</div></div>';
+  var sc = $("#scrim"); sc.classList.add("open"); sc.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  $("#closeBtn").addEventListener("click", closeSheet);
+  $("#upBtn").addEventListener("click", function(){ $("#fileIn").click(); });
+  $("#fileIn").addEventListener("change", function(e){ uploadCover(p, e.target.files[0]); });
+  var rm = $("#rmBtn"); if(rm) rm.addEventListener("click", function(){ storeDel("vm-cover-"+p.id); render(); openSheet(p.id); });
+  $("#closeBtn").focus();
+}
+function closeSheet(){
+  var sc = $("#scrim"); sc.classList.remove("open"); sc.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function uploadCover(p, file){
+  if(!file) return;
+  var fr = new FileReader();
+  fr.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var w = Math.min(520, img.width), h = Math.round(img.height*w/img.width);
+      var c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      var url = c.toDataURL("image/jpeg",0.82);
+      storeSet("vm-cover-"+p.id, url);
+      render(); openSheet(p.id);
+    };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+
+/* ----- arranque ----- */
+function init(){
+  var years = {}, plats = {};
+  DATA.forEach(function(p){ if(p.dub) years[p.dub]=1; if(p.platform) plats[p.platform.split(" (")[0]]=1; });
+  var ys = Object.keys(years).sort(function(a,b){return b-a});
+  var pl = Object.keys(plats).sort();
+  $("#yearSel").innerHTML = '<option value="">Todos</option>'+ys.map(function(y){return '<option>'+y+'</option>'}).join("");
+  $("#platSel").innerHTML = '<option value="">Todas</option>'+pl.map(function(y){return '<option>'+esc(y)+'</option>'}).join("");
+
+  var totalRoles = DATA.reduce(function(n,p){return n+p.roles.length},0);
+  var named = DATA.reduce(function(n,p){return n+rolesNamed(p)},0);
+  var minY = ys[ys.length-1], maxY = ys[0];
+  $("#stats").innerHTML =
+    '<li><b>'+DATA.length+'</b><span>producciones</span></li>'+
+    '<li><b>'+totalRoles+'</b><span>intervenciones registradas</span></li>'+
+    '<li><b>'+named+'</b><span>con personaje e intérprete original</span></li>'+
+    '<li><b>'+minY+'–'+maxY+'</b><span>años con doblajes</span></li>';
+
+  $("#kindChips").innerHTML = KINDS.map(function(k,i){
+    return '<button class="chip" type="button" data-kind="'+k[0]+'" aria-pressed="'+(i===0)+'">'+k[1]+'</button>';
+  }).join("");
+  $("#kindChips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if(!b) return;
+    state.kind = b.getAttribute("data-kind");
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){ c.setAttribute("aria-pressed", String(c===b)); });
+    render();
+  });
+  $("#yearSel").addEventListener("change", function(e){ state.year = e.target.value; render(); });
+  $("#platSel").addEventListener("change", function(e){ state.plat = e.target.value; render(); });
+  $("#sortSel").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+  $("#q").addEventListener("input", function(e){ state.q = e.target.value; render(); });
+  $("#grid").addEventListener("click", function(e){
+    var c = e.target.closest(".card"); if(c) openSheet(c.getAttribute("data-id"));
+  });
+  $("#scrim").addEventListener("click", function(e){ if(e.target.id==="scrim") closeSheet(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && $("#scrim").classList.contains("open")) closeSheet(); });
+  render();
+}
+init();
+</script>
+</body>
+</html>
