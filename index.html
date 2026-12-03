@@ -67,7 +67,9 @@ section.block{padding:var(--space) 0;border-top:1px solid var(--line)}
 
 /* barra */
 .bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;min-height:var(--bar-h)}
+.bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;min-height:var(--bar-h)}
+.bar .brand{justify-self:start}
+.bar .lang{justify-self:end}
 .bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .bar .brand .mark{width:28px;height:auto}
 .bar .brand b{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;font-size:20px;white-space:nowrap}
@@ -197,7 +199,24 @@ main{padding:var(--space) 0}
 .track .time{font-family:var(--font-mono);font-size:11px;color:var(--muted);min-width:76px;text-align:right;font-variant-numeric:tabular-nums}
 
 /* contacto */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.cside{display:flex;flex-direction:column;gap:clamp(28px,4vw,48px);min-width:0}
+.cform{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.cform .k{font-size:var(--fs-k);color:var(--accent)}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:var(--fs-k);color:var(--muted)}
+.field input,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;color:var(--text);outline:0;transition:border-color .2s;resize:vertical;min-height:50px}
+.field textarea{min-height:150px;line-height:1.5}
+.field input:hover,.field textarea:hover{border-color:color-mix(in srgb,var(--text) 35%,var(--line))}
+.field input:focus,.field textarea:focus{border-color:var(--text)}
+.field.bad input,.field.bad textarea{border-color:var(--accent)}
+.err{margin:0;font-size:13px;color:var(--accent)}
+.factions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:4px}
+.factions .pill{padding:14px 20px;font-size:12px}
+.factions .pill[disabled]{opacity:.6;cursor:progress}
+.fstatus{margin:0;font-size:14px;color:var(--muted);flex:1;min-width:200px}
+.fstatus.ok{color:var(--text)}
+.fstatus.ok::before{content:"✓ ";color:var(--accent);font-weight:700}
 .contact .sec-head{margin:0}
 .contact h2 span{color:var(--accent)}
 .clinks{display:flex;flex-direction:column;border-top:1px solid var(--line)}
@@ -296,6 +315,8 @@ dl.tech dd{margin:0;overflow-wrap:anywhere}
   .tabs{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter)}
   .tabs::-webkit-scrollbar{display:none}
   .tab-link{padding:9px 12px;letter-spacing:.1em}
+  .tabs > :first-child{margin-left:auto}
+  .tabs > :last-child{margin-right:auto}
   .row,.rows .head{grid-template-columns:40px minmax(0,1fr) 44px}
   .row .c,.rows .head .c{display:none}
 }
@@ -387,8 +408,21 @@ dl.tech dd{margin:0;overflow-wrap:anywhere}
 <div class="tab" data-tab="contacto" hidden>
 <section class="block">
   <div class="wrap contact">
-    <div class="sec-head"><div><span class="k mono" data-i="cK"></span><h2 id="cBig"></h2><p data-i="cLede"></p></div></div>
-    <div class="clinks" id="clinks"></div>
+    <div class="cside">
+      <div class="sec-head"><div><span class="k mono" data-i="cK"></span><h2 id="cBig"></h2><p data-i="cLede"></p></div></div>
+      <div class="clinks" id="clinks"></div>
+    </div>
+    <form class="cform" id="cform" novalidate>
+      <span class="k mono" data-i="fK"></span>
+      <div class="field"><label for="fName" class="mono" data-i="fName"></label><input id="fName" name="name" type="text" autocomplete="name" required><p class="err" id="eName" hidden></p></div>
+      <div class="field"><label for="fEmail" class="mono" data-i="fEmail"></label><input id="fEmail" name="email" type="email" autocomplete="email" required><p class="err" id="eEmail" hidden></p></div>
+      <div class="field"><label for="fMsg" class="mono" data-i="fMsg"></label><textarea id="fMsg" name="message" rows="6" required></textarea><p class="err" id="eMsg" hidden></p></div>
+      <input type="text" name="_honey" id="fHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div class="factions">
+        <button type="submit" class="pill solid mono" id="fSend"><span data-i="fSend"></span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+        <p class="fstatus" id="fStatus" role="status" aria-live="polite"></p>
+      </div>
+    </form>
   </div>
 </section>
 </div>
@@ -665,7 +699,7 @@ var UI = {
   dStudio:"Estudio de doblaje", dDir:"Dirección de doblaje", dTr:"Traducción", dAj:"Ajuste", dDist:"Distribuidora en España", unspecified:"No especificado",
   tmdb:"Ficha en TMDB", eld:"Ficha en eldoblaje.com", copy:"Copiar enlace", copied:"Enlace copiado", prev:"Anterior", next:"Siguiente", close:"Cerrar ficha",
   vK:"Muestras de voz", vH:"Escucha mi voz", vLede:"Una selección de mi trabajo más reciente y de años anteriores.", vSoon:"Muestra en preparación", vSoonText:"Pronto podrás escuchar aquí una selección de este periodo.", play:"Reproducir", pause:"Pausa", vOne:"muestra", vMany:"muestras",
-  cK:"Contacto", cH:"¿Trabajamos juntos?", cLede:"Para castings, pruebas de voz o cualquier proyecto de doblaje y locución, escríbeme.", cMail:"Correo", cCopy:"Copiar", cCopied:"Copiado", cProfile:"Perfil en eldoblaje.com", cPending:"Escríbeme a través de mi perfil en eldoblaje.com.",
+  cK:"Contacto", cH:"¿Trabajamos juntos?", cLede:"Para castings, pruebas de voz o cualquier proyecto de doblaje y locución, escríbeme.", cMail:"Correo", cCopy:"Copiar", cCopied:"Copiado", cProfile:"Perfil en eldoblaje.com", fK:"Escríbeme", fName:"Nombre", fEmail:"Email", fMsg:"Mensaje", fSend:"Enviar mensaje", fSending:"Enviando…", fOk:"Mensaje enviado. Te responderé lo antes posible.", fFallback:"No se ha podido enviar desde la web. Se abrirá tu correo con el mensaje preparado.", fErrName:"Escribe tu nombre.", fErrEmailEmpty:"Escribe tu email.", fErrEmail:"Revisa el email: parece incompleto.", fErrMsg:"Escribe tu mensaje.", cPending:"Escríbeme a través de mi perfil en eldoblaje.com.",
   foot1:'Filmografía y repartos: <a href="'+'https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=187599'+'" target="_blank" rel="noopener">ficha de Víctor Moral en eldoblaje.com</a>. El año de cada cartel es el de grabación del doblaje; el estreno original aparece en la ficha.',
   foot2:'Carteles servidos por <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a>. Este sitio usa la API de TMDB, pero TMDB no lo respalda ni lo certifica.',
   tag:"Actor de doblaje", open:"Abrir ficha de"
@@ -687,7 +721,7 @@ var UI = {
   dStudio:"Dubbing studio", dDir:"Dubbing director", dTr:"Translation", dAj:"Adaptation", dDist:"Spanish distributor", unspecified:"Not specified",
   tmdb:"View on TMDB", eld:"View on eldoblaje.com", copy:"Copy link", copied:"Link copied", prev:"Previous", next:"Next", close:"Close",
   vK:"Voice reels", vH:"Hear my voice", vLede:"A selection of my latest work and of earlier years.", vSoon:"Reel coming soon", vSoonText:"A selection from this period will be available here soon.", play:"Play", pause:"Pause", vOne:"reel", vMany:"reels",
-  cK:"Contact", cH:"Let's work together", cLede:"For castings, voice tests or any dubbing and voice-over project, get in touch.", cMail:"Email", cCopy:"Copy", cCopied:"Copied", cProfile:"eldoblaje.com profile", cPending:"Contact me through my eldoblaje.com profile.",
+  cK:"Contact", cH:"Let's work together", cLede:"For castings, voice tests or any dubbing and voice-over project, get in touch.", cMail:"Email", cCopy:"Copy", cCopied:"Copied", cProfile:"eldoblaje.com profile", fK:"Write to me", fName:"Name", fEmail:"Email", fMsg:"Message", fSend:"Send message", fSending:"Sending…", fOk:"Message sent. I'll get back to you as soon as I can.", fFallback:"The message couldn't be sent from the website. Your email app will open with it ready to send.", fErrName:"Enter your name.", fErrEmailEmpty:"Enter your email.", fErrEmail:"Check the email address: it looks incomplete.", fErrMsg:"Write your message.", cPending:"Contact me through my eldoblaje.com profile.",
   foot1:'Credits and casts: <a href="https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=187599" target="_blank" rel="noopener">Víctor Moral on eldoblaje.com</a>. The year on each poster is the year the Spanish dub was recorded; the original release date is in the details.',
   foot2:'Posters provided by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.',
   tag:"Spanish voice actor", open:"Open details for"
@@ -935,6 +969,43 @@ function renderContact(){
   var cm = $("#copyMail"); if(cm) cm.addEventListener("click", function(){ copyText(c.email, t("cCopied")); });
 }
 
+/* ---------- formulario de contacto ---------- */
+function setErr(id, field, msg){
+  var e=$("#"+id), f=$("#"+field).closest(".field");
+  if(msg){ e.textContent=msg; e.hidden=false; f.classList.add("bad"); $("#"+field).setAttribute("aria-invalid","true"); }
+  else { e.hidden=true; f.classList.remove("bad"); $("#"+field).removeAttribute("aria-invalid"); }
+}
+function mailtoFallback(name,email,msg){
+  var subject = (LANG==="en"?"Message from the website":"Mensaje desde la web")+" — "+name;
+  var body = msg+"\n\n— "+name+" ("+email+")";
+  window.location.href = "mailto:"+CONTACT.email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+}
+function bindForm(){
+  var form=$("#cform"); if(!form || form.dataset.bound) return; form.dataset.bound="1";
+  [["fName","eName"],["fEmail","eEmail"],["fMsg","eMsg"]].forEach(function(x){ $("#"+x[0]).addEventListener("input",function(){ setErr(x[1],x[0],""); $("#fStatus").textContent=""; $("#fStatus").className="fstatus"; }); });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name=$("#fName").value.trim(), email=$("#fEmail").value.trim(), msg=$("#fMsg").value.trim(), ok=true, first=null;
+    if(!name){ setErr("eName","fName",t("fErrName")); ok=false; first=first||"fName"; } else setErr("eName","fName","");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ setErr("eEmail","fEmail",t(email?"fErrEmail":"fErrEmailEmpty")); ok=false; first=first||"fEmail"; } else setErr("eEmail","fEmail","");
+    if(msg.length<5){ setErr("eMsg","fMsg",t("fErrMsg")); ok=false; first=first||"fMsg"; } else setErr("eMsg","fMsg","");
+    if(!ok){ $("#"+first).focus(); return; }
+    if($("#fHoney").value) return;
+    var btn=$("#fSend"), st=$("#fStatus");
+    btn.disabled=true; btn.querySelector("span").textContent=t("fSending"); st.className="fstatus"; st.textContent="";
+    var restore=function(){ btn.disabled=false; btn.querySelector("span").textContent=t("fSend"); };
+    fetch("https://formsubmit.co/ajax/"+CONTACT.email,{
+      method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({name:name,email:email,message:msg,_replyto:email,_subject:(LANG==="en"?"New message from your website":"Nuevo mensaje desde tu web")+" — "+name,_template:"table",_captcha:"false"})
+    }).then(function(r){ return r.json().catch(function(){return {}}).then(function(j){ return {ok:r.ok, j:j}; }); })
+    .then(function(res){
+      restore();
+      if(res.ok && String(res.j.success)!=="false"){ form.reset(); st.className="fstatus ok"; st.textContent=t("fOk"); }
+      else { st.textContent=t("fFallback"); mailtoFallback(name,email,msg); }
+    }).catch(function(){ restore(); st.textContent=t("fFallback"); mailtoFallback(name,email,msg); });
+  });
+}
+
 /* ---------- ficha ---------- */
 var openId = null, busy = false;
 function sheetHTML(p){
@@ -1103,7 +1174,7 @@ function renderAll(animate){
   render(animate);
 }
 function init(){
-  applyTexts(); renderStats(true); renderChips(); renderYears(); renderContact();
+  applyTexts(); renderStats(true); renderChips(); renderYears(); renderContact(); bindForm();
   document.querySelectorAll(".views button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-view")===state.view)); });
 
   $("#kindChips").addEventListener("click", function(e){
