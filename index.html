@@ -541,6 +541,7 @@ function openDetail(id, card, push){
   var p = byId(id); if(!p || busy) return;
   busy = true; openId = id; originCard = card || null;
   var d = $("#detail");
+  if(d.getAnimations) d.getAnimations({subtree:true}).forEach(function(a){ a.cancel(); });
   $("#sheet").innerHTML = sheetHTML(p);
   var src = posterURL(p,"w342");
   $("#glow").style.backgroundImage = src ? 'url("'+src+'")' : 'none';
@@ -575,6 +576,7 @@ function closeDetail(){
   var d = $("#detail"), id = openId;
   var card = document.querySelector('.card[data-id="'+id+'"]');
   var finish = function(){
+    if(d.getAnimations) d.getAnimations({subtree:true}).forEach(function(a){ a.cancel(); });
     d.classList.remove("open"); d.setAttribute("aria-hidden","true");
     document.body.style.overflow = "";
     document.querySelectorAll(".card .cover").forEach(function(c){c.style.visibility=""});
