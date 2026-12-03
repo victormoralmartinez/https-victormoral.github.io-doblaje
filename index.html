@@ -38,10 +38,11 @@
   --fs-h2:clamp(32px,4.6vw,60px);
   --fs-lede:clamp(16px,1.3vw,19px);
   --fs-k:11px;
+  --bar-h:64px;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:140px}
+html{scroll-behavior:smooth;scroll-padding-top:160px}
 html,body{margin:0}
 body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:clamp(15px,.35vw + 14px,17px);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
@@ -66,24 +67,27 @@ section.block{padding:var(--space) 0;border-top:1px solid var(--line)}
 
 /* barra */
 .bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.bar .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;min-height:var(--bar-h)}
 .bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .bar .brand .mark{width:28px;height:auto}
 .bar .brand b{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;font-size:20px;white-space:nowrap}
-.bar nav{display:flex;gap:6px;align-items:center;min-width:0}
+.tabs{display:flex;justify-content:center;gap:4px;min-width:0}
+.tab-link{text-decoration:none;font-size:var(--fs-k);padding:10px 16px;border-radius:999px;color:var(--muted);white-space:nowrap;transition:color .2s,background .25s var(--ease)}
+.tab-link:hover{color:var(--text)}
+.tab-link[aria-current="page"]{background:var(--text);color:var(--bg)}
+.tab[hidden]{display:none}
+.tab{min-height:calc(100vh - var(--bar-h) - 180px)}
+.tab > section.block:first-child{border-top:0}
 .pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:12px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;transition:border-color .2s,background .2s,color .2s;white-space:nowrap}
 .pill:hover{border-color:var(--text)}
 .pill.solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .pill.solid:hover{background:var(--text);border-color:var(--text)}
-.navlink{text-decoration:none;font-size:11px;padding:10px 10px;color:var(--muted);transition:color .2s}
-.navlink:hover{color:var(--text)}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .lang button{border:0;background:none;border-radius:999px;padding:6px 10px;font-size:11px;cursor:pointer;color:var(--muted)}
 .lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 
 /* portada */
 .hero{padding:var(--space) 0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,48px)}
 .hero p.lede{max-width:46ch;color:var(--muted);font-size:var(--fs-lede);margin:0}
 .hero p.lede strong{color:var(--text);font-weight:600}
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -95,26 +99,8 @@ section.block{padding:var(--space) 0;border-top:1px solid var(--line)}
 .stats b.years{white-space:nowrap;font-size:clamp(34px,4.6vw,66px)}
 .stats span{font-size:var(--fs-k);color:var(--muted)}
 
-/* destacados */
-.feat-nav{display:flex;gap:8px}
-.round{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
-.round:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
-.rail{scroll-padding-inline:var(--gutter);display:flex;gap:clamp(12px,1.6vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px var(--gutter) 8px;margin:0 calc(var(--gutter)*-1)}
-.rail::-webkit-scrollbar{display:none}
-.feat{all:unset;box-sizing:border-box;cursor:pointer;scroll-snap-align:start;flex:0 0 min(78vw,420px);min-width:0;display:grid;grid-template-columns:clamp(96px,11vw,132px) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg-2);transition:border-color .3s,transform .4s var(--ease)}
-.feat:hover{border-color:var(--accent);transform:translateY(-4px)}
-.feat:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.feat .cover{border-radius:0;aspect-ratio:auto;height:100%;min-height:150px}
-.feat .cover .yr,.feat .cover .plat{display:none}
-.feat .cover .art .t{font-size:16px}
-.feat .txt{padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
-.feat .ch{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;line-height:1;font-size:clamp(24px,2.4vw,32px);margin:0;overflow-wrap:anywhere;text-wrap:balance}
-.feat .vo{font-size:14px;color:var(--muted);margin:6px 0 0}
-.feat .vo b{color:var(--text);font-weight:600}
-.feat .pr{font-size:var(--fs-k);color:var(--accent);letter-spacing:.14em;overflow-wrap:anywhere}
-
 /* herramientas */
-.tools{position:sticky;top:64px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.tools{position:sticky;top:var(--bar-h);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
 .tools .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center;padding-top:14px;padding-bottom:14px}
 .search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:0 16px;height:46px;transition:border-color .2s}
 .search:focus-within{border-color:var(--text)}
@@ -156,12 +142,12 @@ main{padding:var(--space) 0}
 .card:hover .cover{border-radius:14px}
 .card:active .cover{transform:scale(.965)}
 .card:focus-visible .cover{outline:2px solid var(--accent);outline-offset:4px}
-.card .info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-top:14px}
-.card h3{font-family:var(--font-display);font-weight:600;font-size:clamp(15px,1.25vw,18px);letter-spacing:-.01em;line-height:1.2;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-.card .role{grid-column:1;color:var(--accent);font-size:clamp(13px,1vw,15px);margin:2px 0 0;font-weight:600}
+.card .info{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding-top:16px}
+.card h3{grid-column:1;font-family:var(--font-display);font-weight:600;font-size:clamp(15px,1.25vw,18px);letter-spacing:-.01em;line-height:1.25;margin:0;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card .role{grid-column:1/-1;color:var(--accent);font-size:clamp(13px,1vw,15px);margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .role.va{color:var(--muted);font-weight:400}
-.card .meta{grid-column:1;font-size:var(--fs-k);color:var(--muted);margin:6px 0 0;letter-spacing:.14em}
-.card .go{grid-column:2;grid-row:1/4;align-self:start;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .3s var(--ease),border-color .3s}
+.card .meta{grid-column:1/-1;font-size:var(--fs-k);color:var(--muted);margin:8px 0 0;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .go{grid-column:2;grid-row:1;align-self:start;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .3s var(--ease),border-color .3s}
 .card .go svg{transition:transform .3s var(--ease)}
 .card:hover .go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .card:hover .go svg{transform:rotate(45deg)}
@@ -185,15 +171,20 @@ main{padding:var(--space) 0}
 .empty{padding:70px 0;text-align:center;color:var(--muted)}
 
 /* muestras */
-.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(12px,1.6vw,20px)}
-.ycard{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:16px;background:var(--bg-2);min-width:0}
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(12px,1.6vw,20px)}
+.ycard{border:1px solid var(--line);border-radius:14px;padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:22px;min-height:260px;background:var(--bg-2);min-width:0}
 .ycard .yh{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .ycard .yh b{font-family:var(--font-display);font-weight:800;letter-spacing:-.045em;font-size:clamp(30px,3vw,40px);line-height:1}
 .ycard .yh span{font-size:var(--fs-k);color:var(--muted)}
 .ycard.soon{background:none;border-style:dashed}
 .ycard.soon p{margin:0;color:var(--muted);font-size:15px}
-.soon-w{display:flex;align-items:flex-end;gap:4px;height:34px}
-.soon-w i{display:block;width:4px;border-radius:2px;background:var(--line)}
+.soon-w{display:flex;align-items:center;gap:4px;height:56px}
+.soon-w i{display:block;flex:1;max-width:5px;border-radius:2px;background:var(--line)}
+.vid{display:flex;flex-direction:column;gap:4px;min-width:0}
+.vid + .vid,.vid + .track,.track + .vid{margin-top:12px;padding-top:20px;border-top:1px solid var(--line)}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;object-fit:contain}
+.vid .tt{font-family:var(--font-display);font-weight:600;font-size:clamp(15px,1.25vw,18px);margin:10px 0 0;overflow-wrap:anywhere}
+.vid .td{color:var(--muted);font-size:13px;margin:0}
 .track{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center}
 .track .pp{width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;transition:transform .2s var(--ease)}
 .track .pp:hover{transform:scale(1.06)}
@@ -284,7 +275,6 @@ dl.tech dd{margin:0;overflow-wrap:anywhere}
   .contact{grid-template-columns:minmax(0,1fr);align-items:start}
   .row,.rows .head{grid-template-columns:44px minmax(0,1.6fr) minmax(0,1.2fr) 48px}
   .row .s,.row .a,.rows .head .s,.rows .head .a{display:none}
-  .navlink{display:none}
 }
 @media (max-width:760px){
   .lockup.hero-lock{flex-direction:column;align-items:flex-start;gap:18px}
@@ -295,12 +285,17 @@ dl.tech dd{margin:0;overflow-wrap:anywhere}
   .stats li:nth-child(-n+2){border-top:0}
   .stats li:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
   .stats li:last-child{grid-column:1/-1;padding-left:0;border-left:0}
+  .tab{min-height:calc(100vh - var(--bar-h) - 260px)}
   .detail .layout{grid-template-columns:minmax(0,1fr);margin-top:-20px}
   .detail .poster{max-width:min(260px,70%)}
   .roleRow{grid-template-columns:minmax(0,1fr)}
   dl.tech{grid-template-columns:minmax(0,1fr);gap:2px}
   dl.tech dd{margin-bottom:10px}
-  .bar .brand b{display:none}
+  :root{--bar-h:112px}
+  .bar .wrap{grid-template-columns:minmax(0,1fr) auto;padding-top:10px;padding-bottom:8px;row-gap:8px}
+  .tabs{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab-link{padding:9px 12px;letter-spacing:.1em}
   .row,.rows .head{grid-template-columns:40px minmax(0,1fr) 44px}
   .row .c,.rows .head .c{display:none}
 }
@@ -324,45 +319,32 @@ dl.tech dd{margin:0;overflow-wrap:anywhere}
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Víctor Moral" id="homeLink"><svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><use href="#vm"/></svg><b>Víctor Moral</b></a>
-    <nav>
-      <a class="navlink mono" href="#trabajos" data-i="navWork"></a>
-      <a class="navlink mono" href="#muestras" data-i="navVoice"></a>
-      <a class="pill mono solid" href="#contacto" data-i="navContact"></a>
-      <div class="lang" role="group" aria-label="Idioma / Language">
-        <button type="button" class="mono" data-lang="es" aria-pressed="true">ES</button>
-        <button type="button" class="mono" data-lang="en" aria-pressed="false">EN</button>
-      </div>
+    <a class="brand" href="#portfolio" aria-label="Víctor Moral" id="homeLink"><svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><use href="#vm"/></svg><b>Víctor Moral</b></a>
+    <nav class="tabs" aria-label="Secciones">
+      <a class="tab-link mono" href="#portfolio" data-tab="portfolio" data-i="tPortfolio"></a>
+      <a class="tab-link mono" href="#muestras" data-tab="muestras" data-i="tVoice"></a>
+      <a class="tab-link mono" href="#contacto" data-tab="contacto" data-i="tContact"></a>
     </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" class="mono" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" class="mono" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 </header>
 
+<div class="tab" data-tab="portfolio">
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="wrap">
     <h1 class="lockup hero-lock">
       <svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><use href="#vm"/></svg>
       <span><span class="name">Víctor Moral</span><span class="tag mono"><span class="dot"></span><span data-i="tag"></span></span></span>
     </h1>
-    <p class="lede" data-i="lede"></p>
   </div>
 </section>
 
 <section class="stats" aria-label="Resumen"><div class="wrap"><ul id="stats"></ul></div></section>
 
-<section class="block" id="destacados">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="k mono" data-i="featK"></span><h2 data-i="featH"></h2></div>
-      <div class="feat-nav">
-        <button class="round" type="button" id="railPrev" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button class="round" type="button" id="railNext" aria-label="Siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      </div>
-    </div>
-    <div class="rail" id="rail"></div>
-  </div>
-</section>
-
-<div class="tools" id="trabajos">
+<div class="tools">
   <div class="wrap">
     <label class="search" for="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <span class="sr">Buscar</span><input id="q" type="search" autocomplete="off"></label>
@@ -391,19 +373,25 @@ dl.tech dd{margin:0;overflow-wrap:anywhere}
   </div>
 </main>
 
-<section class="block" id="muestras">
+</div>
+
+<div class="tab" data-tab="muestras" hidden>
+<section class="block">
   <div class="wrap">
     <div class="sec-head"><div><span class="k mono" data-i="vK"></span><h2 data-i="vH"></h2><p data-i="vLede"></p></div></div>
     <div class="years" id="years"></div>
   </div>
 </section>
+</div>
 
-<section class="block" id="contacto">
+<div class="tab" data-tab="contacto" hidden>
+<section class="block">
   <div class="wrap contact">
     <div class="sec-head"><div><span class="k mono" data-i="cK"></span><h2 id="cBig"></h2><p data-i="cLede"></p></div></div>
     <div class="clinks" id="clinks"></div>
   </div>
 </section>
+</div>
 
 <footer>
   <div class="wrap">
@@ -438,17 +426,17 @@ var CONTACT = {
   eldoblaje: ""
 };
 
-/* Muestras de voz por año.
-   1. Sube el audio (mp3 o m4a) a una carpeta "audio" de tu repositorio de GitHub.
-   2. Añade una línea dentro del año, por ejemplo:
-      { title: "Reel 2026", detail: "Ficción y animación", file: "audio/reel-2026.mp3" },
-   Los años sin muestras aparecen como "en preparación". */
+/* Muestras de voz: dos apartados, "2026" y "2025 y anterior". Admite audio y vídeo.
+   1. Sube el archivo a una carpeta "audio" o "video" de tu repositorio de GitHub.
+      Audio: mp3 o m4a.  Vídeo: mp4 (recomendado H.264), webm o mov.
+   2. Añade una línea dentro de "items", por ejemplo:
+      { title: "Reel ficción", detail: "Películas y series", file: "audio/reel-2026.mp3" },
+      { title: "Videobook 2026", detail: "Selección en vídeo", file: "video/videobook-2026.mp4" },
+      Opcional para vídeo: poster: "video/portada.jpg" (imagen que se ve antes de reproducir).
+   Mientras un apartado no tenga archivos aparece como "en preparación". */
 var MUESTRAS = [
-  { year: 2026, items: [] },
-  { year: 2024, items: [] },
-  { year: 2023, items: [] },
-  { year: 2022, items: [] },
-  { year: 2021, items: [] }
+  { id: "2026",     titulo: { es: "2026",            en: "2026" },             items: [] },
+  { id: "anterior", titulo: { es: "2025 y anterior", en: "2025 and earlier" }, items: [] }
 ];
 
 
@@ -661,7 +649,7 @@ var MONTHS = {enero:"January",febrero:"February",marzo:"March",abril:"April",may
 
 var UI = {
  es:{
-  navWork:"Trabajos", navVoice:"Muestras", navContact:"Contacto",
+  tPortfolio:"Portfolio", tVoice:"Muestras de voz", tContact:"Contacto",
   lede:"Una voz para muchos personajes. Aquí tienes las <strong>películas, series, documentales y animación</strong> en los que he trabajado. Pulsa un cartel para ver la ficha, el personaje y el intérprete original.",
   sWorks:"Trabajos", sFilms:"Películas", sSeries:"Series", sAnim:"Animación y documental", sRoles:"intervenciones",
   featK:"Papeles con nombre", featH:"Personajes destacados", voiceOf:"Voz de",
@@ -676,14 +664,14 @@ var UI = {
   tType:"Tipo", tOrig:"Título original", tRelease:"Estreno original", tDub:"Año de grabación", tPlat:"Plataforma", tCountry:"País", tRun:"Duración",
   dStudio:"Estudio de doblaje", dDir:"Dirección de doblaje", dTr:"Traducción", dAj:"Ajuste", dDist:"Distribuidora en España", unspecified:"No especificado",
   tmdb:"Ficha en TMDB", eld:"Ficha en eldoblaje.com", copy:"Copiar enlace", copied:"Enlace copiado", prev:"Anterior", next:"Siguiente", close:"Cerrar ficha",
-  vK:"Muestras de voz", vH:"Escucha mi voz, año a año", vLede:"Una selección de mi trabajo de cada temporada.", vSoon:"Muestra en preparación", vSoonText:"Pronto podrás escuchar aquí mi trabajo de este año.", play:"Reproducir", pause:"Pausa",
+  vK:"Muestras de voz", vH:"Escucha mi voz", vLede:"Una selección de mi trabajo más reciente y de años anteriores.", vSoon:"Muestra en preparación", vSoonText:"Pronto podrás escuchar aquí una selección de este periodo.", play:"Reproducir", pause:"Pausa", vOne:"muestra", vMany:"muestras",
   cK:"Contacto", cH:"¿Trabajamos juntos?", cLede:"Para castings, pruebas de voz o cualquier proyecto de doblaje y locución, escríbeme.", cMail:"Correo", cCopy:"Copiar", cCopied:"Copiado", cProfile:"Perfil en eldoblaje.com", cPending:"Escríbeme a través de mi perfil en eldoblaje.com.",
   foot1:'Filmografía y repartos: <a href="'+'https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=187599'+'" target="_blank" rel="noopener">ficha de Víctor Moral en eldoblaje.com</a>. El año de cada cartel es el de grabación del doblaje; el estreno original aparece en la ficha.',
   foot2:'Carteles servidos por <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a>. Este sitio usa la API de TMDB, pero TMDB no lo respalda ni lo certifica.',
   tag:"Actor de doblaje", open:"Abrir ficha de"
  },
  en:{
-  navWork:"Work", navVoice:"Voice reels", navContact:"Contact",
+  tPortfolio:"Portfolio", tVoice:"Voice reels", tContact:"Contact",
   lede:"One voice, many characters. These are the <strong>films, series, documentaries and animation</strong> I've dubbed into Spanish. Tap a poster to see the details, my character and the original actor.",
   sWorks:"Credits", sFilms:"Films", sSeries:"Series", sAnim:"Animation and documentary", sRoles:"roles",
   featK:"Named roles", featH:"Featured characters", voiceOf:"Voicing",
@@ -698,7 +686,7 @@ var UI = {
   tType:"Type", tOrig:"Original title", tRelease:"Original release", tDub:"Dubbing year", tPlat:"Platform", tCountry:"Country", tRun:"Length",
   dStudio:"Dubbing studio", dDir:"Dubbing director", dTr:"Translation", dAj:"Adaptation", dDist:"Spanish distributor", unspecified:"Not specified",
   tmdb:"View on TMDB", eld:"View on eldoblaje.com", copy:"Copy link", copied:"Link copied", prev:"Previous", next:"Next", close:"Close",
-  vK:"Voice reels", vH:"Hear my voice, year by year", vLede:"A selection of my work from each season.", vSoon:"Reel coming soon", vSoonText:"My work from this year will be available here soon.", play:"Play", pause:"Pause",
+  vK:"Voice reels", vH:"Hear my voice", vLede:"A selection of my latest work and of earlier years.", vSoon:"Reel coming soon", vSoonText:"A selection from this period will be available here soon.", play:"Play", pause:"Pause", vOne:"reel", vMany:"reels",
   cK:"Contact", cH:"Let's work together", cLede:"For castings, voice tests or any dubbing and voice-over project, get in touch.", cMail:"Email", cCopy:"Copy", cCopied:"Copied", cProfile:"eldoblaje.com profile", cPending:"Contact me through my eldoblaje.com profile.",
   foot1:'Credits and casts: <a href="https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=187599" target="_blank" rel="noopener">Víctor Moral on eldoblaje.com</a>. The year on each poster is the year the Spanish dub was recorded; the original release date is in the details.',
   foot2:'Posters provided by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.',
@@ -786,7 +774,6 @@ function applyTexts(){
   var ys = yearsList();
   $("#yearSel").innerHTML = '<option value="">'+t("all")+'</option>'+ys.map(function(y){return '<option>'+y+'</option>'}).join("");
   $("#yearSel").value = state.year;
-  $("#railPrev").setAttribute("aria-label",t("prev")); $("#railNext").setAttribute("aria-label",t("next"));
   document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang")===LANG)); });
   $("#cBig").innerHTML = LANG==="en" ? "Let’s work <span>together</span>" : "¿Trabajamos <span>juntos?</span>";
 }
@@ -800,25 +787,6 @@ function renderStats(first){
   $("#stats").innerHTML = items.map(function(x){ return '<li><b data-n="'+x[0]+'">'+x[0]+'</b><span class="mono">'+esc(x[1])+'</span></li>'; }).join("")+
     '<li><b class="years">'+ys[ys.length-1]+'–'+String(ys[0]).slice(2)+'</b><span class="mono">'+total+' '+esc(t("sRoles"))+'</span></li>';
   if(first && !REDUCED) document.querySelectorAll("#stats b[data-n]").forEach(function(b){ var n=+b.getAttribute("data-n"); b.textContent="0"; setTimeout(function(){countTo(b,n)},250); });
-}
-
-/* ---------- personajes destacados ---------- */
-function featuredList(){
-  var out=[];
-  DATA.slice().sort(function(a,b){return (b.dub||0)-(a.dub||0)}).forEach(function(p){
-    named(p).forEach(function(r){ out.push({p:p,r:r}); });
-  });
-  return out;
-}
-function renderRail(){
-  $("#rail").innerHTML = featuredList().map(function(x){
-    var ch = tr(x.r.c).replace(/\s*\((\d+x\d+)\)$/,"");
-    var ep = (x.r.c.match(/\((\d+x\d+)\)$/)||[])[1];
-    return '<button class="feat" type="button" data-id="'+x.p.id+'" aria-label="'+esc(t("open")+" "+fullTitle(x.p))+'">'+coverHTML(x.p,{year:false,plat:false})+
-      '<span class="txt"><span><span class="ch">'+esc(ch)+'</span>'+
-      (x.r.a?'<p class="vo">'+esc(t("voiceOf"))+' <b>'+esc(x.r.a)+'</b></p>':'')+'</span>'+
-      '<span class="pr mono">'+esc(fullTitle(x.p))+(ep?' · '+ep:'')+' · '+x.p.dub+'</span></span></button>';
-  }).join("");
 }
 
 /* ---------- catálogo ---------- */
@@ -873,8 +841,8 @@ function render(animate){
     box.innerHTML = '<div class="grid">'+list.map(function(p){
       var n = named(p).length;
       return '<button class="card item" type="button" data-id="'+p.id+'" aria-label="'+esc(t("open")+" "+fullTitle(p))+'">'+coverHTML(p,{star:n>0})+
-        '<span class="info"><h3>'+esc(fullTitle(p))+'</h3><span class="go">'+ARROW+'</span>'+
-        '<p class="role'+(n?'':' va')+'">'+esc(roleLine(p))+'</p><p class="meta mono">'+esc(kindLabel(p.kind))+(p.platform?' · '+esc(plat(p)):'')+'</p></span></button>';
+        '<span class="info"><h3 title="'+esc(fullTitle(p))+'">'+esc(fullTitle(p))+'</h3><span class="go">'+ARROW+'</span>'+
+        '<p class="role'+(n?'':' va')+'" title="'+esc(roleLine(p))+'">'+esc(roleLine(p))+'</p><p class="meta mono">'+esc(kindLabel(p.kind))+(p.platform?' · '+esc(plat(p)):'')+'</p></span></button>';
     }).join("")+'</div>';
   }
   $("#empty").hidden = list.length>0;
@@ -899,12 +867,17 @@ function countTo(el, to){
 var audioEl = null, playingBtn = null;
 function renderYears(){
   $("#years").innerHTML = MUESTRAS.map(function(y){
+    var label = (y.titulo && (y.titulo[LANG]||y.titulo.es)) || y.id;
     if(!y.items || !y.items.length){
-      var bars = ""; for(var i=0;i<22;i++){ bars += '<i style="height:'+(20+((i*37)%70))+'%"></i>'; }
-      return '<div class="ycard soon"><div class="yh"><b>'+y.year+'</b><span class="mono">'+esc(t("vSoon"))+'</span></div><div class="soon-w" aria-hidden="true">'+bars+'</div><p>'+esc(t("vSoonText"))+'</p></div>';
+      var bars = ""; for(var i=0;i<56;i++){ bars += '<i style="height:'+(18+((i*37+11)%78))+'%"></i>'; }
+      return '<div class="ycard soon"><div class="yh"><b>'+esc(label)+'</b><span class="mono">'+esc(t("vSoon"))+'</span></div><div class="soon-w" aria-hidden="true">'+bars+'</div><p>'+esc(t("vSoonText"))+'</p></div>';
     }
-    return '<div class="ycard"><div class="yh"><b>'+y.year+'</b><span class="mono">'+y.items.length+'</span></div>'+
+    return '<div class="ycard"><div class="yh"><b>'+esc(label)+'</b><span class="mono">'+y.items.length+' '+esc(t(y.items.length===1?"vOne":"vMany"))+'</span></div>'+
       y.items.map(function(it,i){
+        if(isVideo(it)){
+          return '<div class="vid"><video src="'+esc(it.file)+'" controls playsinline preload="metadata"'+(it.poster?' poster="'+esc(it.poster)+'"':'')+' aria-label="'+esc(it.title)+'"></video>'+
+            '<p class="tt">'+esc(it.title)+'</p>'+(it.detail?'<p class="td">'+esc(it.detail)+'</p>':'')+'</div>';
+        }
         var bars=""; for(var j=0;j<48;j++){ bars += '<i style="height:'+(25+((j*53+i*17)%75))+'%"></i>'; }
         return '<div class="track" data-src="'+esc(it.file)+'"><button class="pp" type="button" aria-label="'+esc(t("play")+": "+it.title)+'">'+PLAY+'</button>'+
           '<div><p class="tt">'+esc(it.title)+'</p>'+(it.detail?'<p class="td">'+esc(it.detail)+'</p>':'')+'</div>'+
@@ -912,6 +885,8 @@ function renderYears(){
       }).join("")+'</div>';
   }).join("");
 }
+function isVideo(it){ return it.type==="video" || /\.(mp4|webm|m4v|mov)(\?.*)?$/i.test(it.file||""); }
+function pauseVideos(except){ document.querySelectorAll("#years video").forEach(function(v){ if(v!==except && !v.paused) v.pause(); }); }
 function fmt(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
 function paint(track, frac){
   var bars = track.querySelectorAll(".prog i"), n = Math.round(frac*bars.length);
@@ -926,11 +901,11 @@ function stopCurrent(){
 function toggleTrack(track){
   var btn = track.querySelector(".pp"), src = track.getAttribute("data-src");
   if(audioEl && audioEl.dataset.src===src){
-    if(audioEl.paused){ audioEl.play().catch(function(){}); btn.innerHTML=PAUSE; btn.setAttribute("aria-label",t("pause")); }
+    if(audioEl.paused){ pauseVideos(); audioEl.play().catch(function(){}); btn.innerHTML=PAUSE; btn.setAttribute("aria-label",t("pause")); }
     else { audioEl.pause(); btn.innerHTML=PLAY; btn.setAttribute("aria-label",t("play")); }
     return;
   }
-  stopCurrent();
+  stopCurrent(); pauseVideos();
   audioEl = new Audio(src); audioEl.dataset.src = src; playingBtn = btn;
   var time = track.querySelector(".time");
   audioEl.addEventListener("timeupdate", function(){ paint(track, audioEl.currentTime/(audioEl.duration||1)); time.textContent = fmt(audioEl.currentTime)+" / "+fmt(audioEl.duration); });
@@ -1025,7 +1000,7 @@ function staggerIn(d, delay){
     el.animate([{opacity:0,transform:"translateY(26px)"},{opacity:1,transform:"none"}],{duration:620,delay:delay+i*55,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"});
   });
 }
-function originEl(id){ return document.querySelector('.item[data-id="'+id+'"] .cover') || document.querySelector('.feat[data-id="'+id+'"] .cover'); }
+function originEl(id){ return document.querySelector('.item[data-id="'+id+'"] .cover'); }
 function openDetail(id, srcEl, push){
   var p = byId(id); if(!p || busy) return;
   busy = true; openId = id;
@@ -1079,7 +1054,7 @@ function closeDetail(){
     d.classList.remove("open"); d.setAttribute("aria-hidden","true");
     document.body.style.overflow = "";
     document.querySelectorAll(".cover").forEach(function(c){ c.style.visibility=""; });
-    try{ history.replaceState(null,"",location.pathname+location.search) }catch(e){}
+    try{ history.replaceState(null,"","#portfolio") }catch(e){}
     openId = null; busy = false;
     var el = document.querySelector('.item[data-id="'+id+'"]'); if(el) el.focus({preventScroll:true});
   };
@@ -1099,14 +1074,36 @@ function closeDetail(){
   anim.onfinish = finish;
 }
 
+/* ---------- pestañas ---------- */
+var TABS = ["portfolio","muestras","contacto"], currentTab = null;
+function showTab(name, animate){
+  if(TABS.indexOf(name)<0) name = "portfolio";
+  if(name!==currentTab && currentTab==="muestras"){ stopCurrent(); pauseVideos(); }
+  document.querySelectorAll(".tab").forEach(function(el){ el.hidden = el.getAttribute("data-tab")!==name; });
+  document.querySelectorAll(".tab-link").forEach(function(a){ if(a.getAttribute("data-tab")===name) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  var changed = currentTab!==null && currentTab!==name;
+  currentTab = name;
+  if(changed){ window.scrollTo({top:0,behavior:"auto"}); }
+  var el = document.querySelector('.tab[data-tab="'+name+'"]');
+  if(animate!==false && changed && !REDUCED && el.animate){
+    el.animate([{opacity:0,transform:"translateY(18px)"},{opacity:1,transform:"none"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
+  }
+}
+function routeFromHash(animate){
+  var h = (location.hash||"").slice(1);
+  if(h && byId(h)){ showTab("portfolio", false); if(openId!==h) setTimeout(function(){ openDetail(h, null, false); }, 300); return; }
+  if(openId) closeDetail();
+  showTab(TABS.indexOf(h)>=0 ? h : "portfolio", animate);
+}
+
 /* ---------- arranque ---------- */
 function renderAll(animate){
-  applyTexts(); renderStats(false); renderRail(); renderChips(); renderYears(); renderContact();
+  applyTexts(); renderStats(false); renderChips(); renderYears(); renderContact();
   document.querySelectorAll(".views button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-view")===state.view)); });
   render(animate);
 }
 function init(){
-  applyTexts(); renderStats(true); renderRail(); renderChips(); renderYears(); renderContact();
+  applyTexts(); renderStats(true); renderChips(); renderYears(); renderContact();
   document.querySelectorAll(".views button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-view")===state.view)); });
 
   $("#kindChips").addEventListener("click", function(e){
@@ -1129,19 +1126,17 @@ function init(){
     var b = e.target.closest("button"); if(!b) return;
     LANG = b.getAttribute("data-lang");
     try{ localStorage.setItem("vm-lang", LANG) }catch(err){}
-    stopCurrent(); renderAll(false);
+    stopCurrent(); pauseVideos(); renderAll(false);
   });
   $("#results").addEventListener("click", function(e){ var c=e.target.closest(".item"); if(c) openDetail(c.getAttribute("data-id"), c.querySelector(".cover")); });
-  $("#rail").addEventListener("click", function(e){ var c=e.target.closest(".feat"); if(c) openDetail(c.getAttribute("data-id"), c.querySelector(".cover")); });
-  var step = function(dir){ var r=$("#rail"), card=r.querySelector(".feat"); var w = card ? card.getBoundingClientRect().width+16 : 300; r.scrollBy({left:dir*w, behavior:REDUCED?"auto":"smooth"}); };
-  $("#railPrev").addEventListener("click", function(){ step(-1); });
-  $("#railNext").addEventListener("click", function(){ step(1); });
-  $("#rail").addEventListener("keydown", function(e){ if(e.key==="ArrowRight"){ e.preventDefault(); step(1); } if(e.key==="ArrowLeft"){ e.preventDefault(); step(-1); } });
   $("#years").addEventListener("click", function(e){
     var tr0 = e.target.closest(".track"); if(!tr0) return;
     if(e.target.closest(".pp")) toggleTrack(tr0);
     else if(e.target.closest(".prog")) seek(tr0, e);
   });
+  document.addEventListener("play", function(e){
+    if(e.target && e.target.tagName==="VIDEO"){ stopCurrent(); pauseVideos(e.target); }
+  }, true);
   $("#years").addEventListener("keydown", function(e){
     var pr = e.target.closest(".prog"); if(!pr || !audioEl) return;
     if(e.key==="ArrowRight") audioEl.currentTime = Math.min(audioEl.duration||0, audioEl.currentTime+5);
@@ -1155,7 +1150,18 @@ function init(){
     if(e.key==="ArrowRight"){ swapDetail(neighbors(p).next.id,1); }
     if(e.key==="ArrowLeft"){ swapDetail(neighbors(p).prev.id,-1); }
   });
-  $("#homeLink").addEventListener("click", function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:REDUCED?"auto":"smooth"}); });
+  document.querySelectorAll(".tab-link, #homeLink").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      var name = a.getAttribute("data-tab") || "portfolio";
+      if(openId){ closeDetail(); }
+      try{ history.pushState(null,"","#"+name) }catch(err){}
+      if(name===currentTab){ window.scrollTo({top:0,behavior:REDUCED?"auto":"smooth"}); }
+      showTab(name);
+    });
+  });
+  window.addEventListener("popstate", function(){ routeFromHash(); });
+  window.addEventListener("hashchange", function(){ routeFromHash(); });
 
   if(!REDUCED){
     var hl = document.querySelector(".hero-lock");
@@ -1166,8 +1172,7 @@ function init(){
     }
   }
   render();
-  var h = (location.hash||"").slice(1);
-  if(h && byId(h)) setTimeout(function(){ openDetail(h, null, false); }, 300);
+  routeFromHash(false);
 }
 init();
 </script>
