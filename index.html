@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Víctor Moral Doblaje</title>
-<meta name="description" content="Víctor Moral, actor de doblaje. Catálogo de películas, series, documentales y animación con personajes y actores originales.">
+<meta name="description" content="Víctor Moral, actor de doblaje. Películas, series, documentales y animación con personajes, actores originales y equipo de doblaje.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Víctor Moral · Actor de doblaje">
+<meta property="og:description" content="Películas, series, documentales y animación en los que he puesto mi voz.">
+<meta property="og:image" content="https://victormoralmartinez.github.io/https-victormoral.github.io-doblaje/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://victormoralmartinez.github.io/https-victormoral.github.io-doblaje/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://victormoralmartinez.github.io/https-victormoral.github.io-doblaje/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Crect width='100' height='120' rx='18' fill='%23141414'/%3E%3Cpath d='M10 34 50 110 90 34' fill='none' stroke='%23f6f3ee' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='31' y='8' width='38' height='56' rx='19' fill='%23141414' stroke='%23f6f3ee' stroke-width='8'/%3E%3Cpath d='M43 30v12M50 23v26M57 30v12' stroke='%23ff5a3c' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Colores del logo de Víctor Moral. Cabecera con la marca, bloque de cifras, rejilla de carteles y ficha que crece desde el cartel pulsado. */
+  /* Colores del logo. Marca, cifras, personajes destacados, catálogo, muestras por año y contacto; la ficha crece desde el cartel. */
   --bg:#141414;
   --bg-2:#1c1c1c;
   --line:#2e2e2e;
@@ -25,9 +34,14 @@
   --font-mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
   --gutter:clamp(16px,4vw,48px);
   --ease:cubic-bezier(.2,.8,.2,1);
+  --space:clamp(64px,8vw,112px);
+  --fs-h2:clamp(32px,4.6vw,60px);
+  --fs-lede:clamp(16px,1.3vw,19px);
+  --fs-k:11px;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:140px}
 html,body{margin:0}
 body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:clamp(15px,.35vw + 14px,17px);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
@@ -36,37 +50,42 @@ button,select,input{font:inherit;color:inherit}
 .wrap{max-width:1320px;margin:0 auto;padding:0 var(--gutter)}
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .mono{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.18em;font-weight:700}
+section.block{padding:var(--space) 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:0 0 clamp(20px,3vw,36px)}
+.sec-head .k,.list-head .k{font-size:var(--fs-k);color:var(--accent);display:block;margin-bottom:10px}
+.sec-head h2,.list-head h2{font-family:var(--font-display);font-weight:800;letter-spacing:-.045em;font-size:var(--fs-h2);line-height:1;margin:0;text-wrap:balance}
+.sec-head p{color:var(--muted);margin:14px 0 0;max-width:46ch;font-size:var(--fs-lede)}
 
 /* marca */
 .mark{color:var(--text);flex:none}
-.mark .bars{stroke:var(--accent)}
 .lockup{display:flex;align-items:center;gap:clamp(14px,2.4vw,36px)}
 .lockup .mark{width:clamp(56px,9vw,124px);height:auto}
 .lockup .name{display:block;font-family:var(--font-display);font-weight:800;letter-spacing:-.055em;line-height:.9;font-size:clamp(44px,9.4vw,132px);margin:0;white-space:nowrap}
 .lockup .tag{display:flex;align-items:center;gap:.9em;margin-top:clamp(10px,1.4vw,20px);font-size:clamp(11px,1.15vw,16px);letter-spacing:.42em}
 .dot{width:.75em;height:.75em;border-radius:50%;background:var(--accent);flex:none}
 
-/* barra superior */
-.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .35s var(--ease)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+/* barra */
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .bar .brand .mark{width:28px;height:auto}
-.bar .brand b{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;font-size:20px}
-.bar nav{display:flex;gap:6px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:12px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;transition:border-color .2s,background .2s}
+.bar .brand b{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;font-size:20px;white-space:nowrap}
+.bar nav{display:flex;gap:6px;align-items:center;min-width:0}
+.pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:12px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;transition:border-color .2s,background .2s,color .2s;white-space:nowrap}
 .pill:hover{border-color:var(--text)}
 .pill.solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .pill.solid:hover{background:var(--text);border-color:var(--text)}
+.navlink{text-decoration:none;font-size:11px;padding:10px 10px;color:var(--muted);transition:color .2s}
+.navlink:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;border-radius:999px;padding:6px 10px;font-size:11px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 
-/* portada de la web */
-.hero{padding:clamp(48px,9vw,120px) 0 clamp(36px,6vw,72px);position:relative;overflow:hidden}
+/* portada */
+.hero{padding:var(--space) 0}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,48px)}
-.hero p.lede{max-width:46ch;color:var(--muted);font-size:clamp(16px,1.3vw,19px);margin:0}
+.hero p.lede{max-width:46ch;color:var(--muted);font-size:var(--fs-lede);margin:0}
 .hero p.lede strong{color:var(--text);font-weight:600}
-.wave{display:flex;align-items:center;gap:4px;height:28px;margin-top:6px}
-.wave i{display:block;width:4px;border-radius:2px;background:var(--accent);height:30%;animation:wave 1.4s ease-in-out infinite}
-@keyframes wave{0%,100%{height:25%}50%{height:100%}}
-
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,45%),1fr))}
 .stats li{padding:clamp(18px,2.4vw,30px) 0 clamp(18px,2.4vw,30px) clamp(12px,1.6vw,24px);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
@@ -74,10 +93,28 @@ button,select,input{font:inherit;color:inherit}
 .stats b{font-family:var(--font-display);font-weight:800;letter-spacing:-.05em;line-height:.9;font-size:clamp(40px,6vw,84px);font-variant-numeric:tabular-nums}
 .stats li:first-child b{color:var(--accent)}
 .stats b.years{white-space:nowrap;font-size:clamp(34px,4.6vw,66px)}
-.stats span{font-size:11px;color:var(--muted)}
+.stats span{font-size:var(--fs-k);color:var(--muted)}
+
+/* destacados */
+.feat-nav{display:flex;gap:8px}
+.round{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.round:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.rail{scroll-padding-inline:var(--gutter);display:flex;gap:clamp(12px,1.6vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px var(--gutter) 8px;margin:0 calc(var(--gutter)*-1)}
+.rail::-webkit-scrollbar{display:none}
+.feat{all:unset;box-sizing:border-box;cursor:pointer;scroll-snap-align:start;flex:0 0 min(78vw,420px);min-width:0;display:grid;grid-template-columns:clamp(96px,11vw,132px) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg-2);transition:border-color .3s,transform .4s var(--ease)}
+.feat:hover{border-color:var(--accent);transform:translateY(-4px)}
+.feat:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.feat .cover{border-radius:0;aspect-ratio:auto;height:100%;min-height:150px}
+.feat .cover .yr,.feat .cover .plat{display:none}
+.feat .cover .art .t{font-size:16px}
+.feat .txt{padding:clamp(14px,1.6vw,20px);display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
+.feat .ch{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;line-height:1;font-size:clamp(24px,2.4vw,32px);margin:0;overflow-wrap:anywhere;text-wrap:balance}
+.feat .vo{font-size:14px;color:var(--muted);margin:6px 0 0}
+.feat .vo b{color:var(--text);font-weight:600}
+.feat .pr{font-size:var(--fs-k);color:var(--accent);letter-spacing:.14em;overflow-wrap:anywhere}
 
 /* herramientas */
-.tools{position:sticky;top:64px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools{position:sticky;top:64px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
 .tools .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center;padding-top:14px;padding-bottom:14px}
 .search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:0 16px;height:46px;transition:border-color .2s}
 .search:focus-within{border-color:var(--text)}
@@ -85,7 +122,7 @@ button,select,input{font:inherit;color:inherit}
 .search input{flex:1;min-width:0;background:none;border:0;outline:0;height:100%;font-size:16px}
 .selects{display:flex;gap:10px}
 .selects label{position:relative;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);border-radius:14px;padding:4px 30px 4px 14px;height:46px;min-width:0}
-.selects label span{font-size:9.5px;color:var(--muted)}
+.selects label span{font-size:10px;color:var(--muted)}
 .selects select{appearance:none;-webkit-appearance:none;background:none;border:0;outline:0;font-size:14px;font-weight:600;padding:0;cursor:pointer;min-width:0}
 .selects select option{background:var(--bg-2)}
 .selects label::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
@@ -96,41 +133,100 @@ button,select,input{font:inherit;color:inherit}
 .chip:hover{border-color:var(--text)}
 .chip[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg);font-weight:600}
 .chip[aria-pressed="true"] small{color:var(--bg)}
+.chip.star[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip.star[aria-pressed="true"] small{color:var(--on-accent)}
+.chips .sep{flex:none;width:1px;background:var(--line);margin:4px 4px}
 
 /* listado */
-main{padding:clamp(28px,4vw,48px) 0 clamp(56px,8vw,110px)}
-.list-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin:0 0 clamp(20px,3vw,32px);padding-bottom:16px;border-bottom:1px solid var(--line)}
-.list-head .k{font-size:11px;color:var(--muted);display:block;margin-bottom:6px}
-.list-head h2{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;font-size:clamp(28px,4.4vw,54px);line-height:1;margin:0;text-wrap:balance}
+main{padding:var(--space) 0}
+.list-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:0 0 clamp(20px,3vw,36px)}
+.list-head .right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .list-head .n{display:flex;align-items:baseline;gap:10px}
-.list-head .n b{font-family:var(--font-display);font-weight:800;letter-spacing:-.05em;font-size:clamp(34px,4.6vw,60px);line-height:1;font-variant-numeric:tabular-nums}
-.list-head .n span{font-size:11px;color:var(--muted)}
+.list-head .n b{font-family:var(--font-display);font-weight:800;letter-spacing:-.045em;font-size:var(--fs-h2);line-height:1;font-variant-numeric:tabular-nums}
+.list-head .n span{font-size:var(--fs-k);color:var(--muted)}
+.views{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.views button{display:flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:7px 12px;font-size:11px;cursor:pointer;color:var(--muted)}
+.views button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,calc(50% - 8px)),1fr));gap:clamp(24px,3vw,40px) clamp(12px,2vw,24px)}
 .card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;min-width:0;-webkit-tap-highlight-color:transparent}
 .card .cover{transition:transform .45s var(--ease),border-radius .45s var(--ease)}
-.card .cover img{transition:transform .7s var(--ease),filter .45s}
+.card .cover img{transition:transform .7s var(--ease)}
 .card:hover .cover img{transform:scale(1.06)}
 .card:hover .cover{border-radius:14px}
 .card:active .cover{transform:scale(.965)}
 .card:focus-visible .cover{outline:2px solid var(--accent);outline-offset:4px}
 .card .info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-top:14px}
 .card h3{font-family:var(--font-display);font-weight:600;font-size:clamp(15px,1.25vw,18px);letter-spacing:-.01em;line-height:1.2;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-.card .role{grid-column:1;color:var(--accent);font-size:clamp(13px,1vw,15px);margin:2px 0 0}
-.card .meta{grid-column:1;font-size:10px;color:var(--muted);margin:6px 0 0;letter-spacing:.14em}
-.card .go{grid-column:2;grid-row:1/4;align-self:start;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .3s var(--ease),border-color .3s,transform .3s var(--ease)}
+.card .role{grid-column:1;color:var(--accent);font-size:clamp(13px,1vw,15px);margin:2px 0 0;font-weight:600}
+.card .role.va{color:var(--muted);font-weight:400}
+.card .meta{grid-column:1;font-size:var(--fs-k);color:var(--muted);margin:6px 0 0;letter-spacing:.14em}
+.card .go{grid-column:2;grid-row:1/4;align-self:start;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .3s var(--ease),border-color .3s}
 .card .go svg{transition:transform .3s var(--ease)}
 .card:hover .go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .card:hover .go svg{transform:rotate(45deg)}
+.star-badge ~ .art .k{visibility:hidden}
+.star-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--accent);color:var(--on-accent);font-family:var(--font-mono);font-weight:700;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
 
+/* vista lista */
+.rows{display:flex;flex-direction:column}
+.row{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,2.2fr) minmax(0,1.6fr) minmax(0,1.4fr) minmax(0,1.3fr) 56px;gap:16px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line);transition:background .25s}
+.row:hover{background:var(--bg-2)}
+.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.row .cover{border-radius:4px}
+.row .cover .yr,.row .cover .plat,.row .cover .art{display:none}
+.row b{font-family:var(--font-display);font-weight:600;font-size:clamp(15px,1.25vw,18px);letter-spacing:-.01em;display:block;overflow-wrap:anywhere}
+.row small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.row .c{color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.row .c.va{color:var(--muted);font-weight:400}
+.row .y{font-family:var(--font-mono);font-size:13px;text-align:right}
+.rows .head{display:grid;grid-template-columns:52px minmax(0,2.2fr) minmax(0,1.6fr) minmax(0,1.4fr) minmax(0,1.3fr) 56px;gap:16px;padding:0 8px 10px;border-bottom:1px solid var(--line);font-size:var(--fs-k);color:var(--muted)}
+.rows .head span:last-child{text-align:right}
+.empty{padding:70px 0;text-align:center;color:var(--muted)}
+
+/* muestras */
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(12px,1.6vw,20px)}
+.ycard{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:16px;background:var(--bg-2);min-width:0}
+.ycard .yh{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ycard .yh b{font-family:var(--font-display);font-weight:800;letter-spacing:-.045em;font-size:clamp(30px,3vw,40px);line-height:1}
+.ycard .yh span{font-size:var(--fs-k);color:var(--muted)}
+.ycard.soon{background:none;border-style:dashed}
+.ycard.soon p{margin:0;color:var(--muted);font-size:15px}
+.soon-w{display:flex;align-items:flex-end;gap:4px;height:34px}
+.soon-w i{display:block;width:4px;border-radius:2px;background:var(--line)}
+.track{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center}
+.track .pp{width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;transition:transform .2s var(--ease)}
+.track .pp:hover{transform:scale(1.06)}
+.track .tt{font-family:var(--font-display);font-weight:600;font-size:clamp(15px,1.25vw,18px);margin:0;overflow-wrap:anywhere}
+.track .td{color:var(--muted);font-size:13px;margin:0}
+.track .bar2{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.track .prog{flex:1;height:28px;cursor:pointer;display:flex;align-items:center;gap:2px}
+.track .prog i{flex:1;border-radius:2px;background:var(--line);transition:background .15s}
+.track .prog i.on{background:var(--accent)}
+.track .time{font-family:var(--font-mono);font-size:11px;color:var(--muted);min-width:76px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.contact .sec-head{margin:0}
+.contact h2 span{color:var(--accent)}
+.clinks{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.clink{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;min-width:0}
+.clink small{display:block;font-size:var(--fs-k);color:var(--muted);margin-bottom:6px}
+.clink b{font-family:var(--font-display);font-weight:600;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.015em;overflow-wrap:anywhere}
+.clink b a{text-decoration:none}
+.clink b a:hover{color:var(--accent)}
+.clink .go{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .3s,border-color .3s,color .3s}
+.clink:hover .go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.clink button.go{background:none;cursor:pointer;font-family:var(--font-mono);font-size:10px;width:auto;padding:0 14px;border-radius:999px;letter-spacing:.12em;text-transform:uppercase}
+
+/* cartel */
 .cover{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:var(--bg-2);isolation:isolate}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .cover .art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff}
 .cover .art .k{font-size:10px}
 .cover .art .t{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;line-height:.95;font-size:clamp(22px,2.6vw,32px);text-wrap:balance;overflow-wrap:anywhere}
 .cover .yr{position:absolute;left:0;bottom:0;z-index:2;background:var(--accent);color:var(--on-accent);font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:.08em;padding:6px 10px;border-top-right-radius:6px}
-.cover .plat{position:absolute;top:10px;right:10px;z-index:2;background:rgba(20,20,20,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
-.empty{padding:70px 0;text-align:center;color:var(--muted)}
+.cover .plat{max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:absolute;top:10px;right:10px;z-index:2;background:rgba(20,20,20,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
 
 footer{border-top:1px solid var(--line);padding:clamp(32px,5vw,56px) 0 48px;color:var(--muted);font-size:13px}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px 48px;align-items:start}
@@ -145,13 +241,15 @@ footer .lockup .tag{font-size:10px;margin-top:8px}
 .detail.open{display:block}
 .detail .shade{position:fixed;inset:0;background:var(--bg)}
 .detail .glow{position:fixed;inset:-12% -12% auto -12%;height:85vh;background-size:cover;background-position:center 30%;filter:blur(70px) saturate(1.35);opacity:.4;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 10%,transparent 90%);mask-image:linear-gradient(to bottom,#000 10%,transparent 90%)}
-.detail .sheet{position:relative;max-width:1120px;margin:clamp(16px,5vh,64px) auto;padding:0 var(--gutter)}
-.detail .close{position:sticky;top:16px;margin-left:auto;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;z-index:3;transition:transform .3s var(--ease),background .2s}
-.detail .close:hover{transform:rotate(90deg);background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.detail .sheet{position:relative;max-width:1120px;margin:clamp(16px,5vh,64px) auto;padding:0 var(--gutter) 40px}
+.detail .top{position:sticky;top:16px;z-index:3;display:flex;justify-content:flex-end;gap:8px}
+.detail .top .round{background:var(--bg)}
+.detail .top .round.x:hover{transform:rotate(90deg);background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.detail .round{transition:transform .3s var(--ease),background .2s,border-color .2s,color .2s}
 .detail .layout{display:grid;grid-template-columns:minmax(220px,360px) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:-30px}
 .detail .poster .cover{border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
 .detail .poster .links{display:flex;flex-direction:column;gap:8px;margin-top:16px}
-.detail .poster .links a,.detail .poster .links button{justify-content:space-between;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.12em;font-size:11px;background:none;cursor:pointer}
+.detail .poster .links .pill{justify-content:space-between;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.12em;font-size:11px}
 .detail h2{font-family:var(--font-display);font-weight:800;letter-spacing:-.05em;line-height:.92;font-size:clamp(38px,6.4vw,92px);margin:8px 0 10px;text-wrap:balance;overflow-wrap:anywhere}
 .detail .sub{color:var(--muted);margin:0 0 20px;font-size:clamp(15px,1.3vw,18px)}
 .detail .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 28px;padding:0;list-style:none}
@@ -162,7 +260,9 @@ footer .lockup .tag{font-size:10px;margin-top:8px}
 .detail .sec h4::after{content:"";flex:1;height:1px;background:var(--line)}
 .detail .sec p{margin:0;max-width:62ch;font-size:clamp(15px,1.2vw,18px)}
 .roles{display:grid;gap:10px}
-.roleRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 20px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg-2) 70%,transparent)}
+.roleRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 20px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2)}
+.roleRow.named{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.roleRow.named b.chn{color:var(--accent)}
 .roleRow small{font-size:10px;color:var(--muted);display:block;margin-bottom:2px}
 .roleRow b{font-family:var(--font-display);font-weight:600;font-size:clamp(16px,1.4vw,20px);letter-spacing:-.01em}
 .roleRow .none{color:var(--muted);font-weight:400}
@@ -170,27 +270,44 @@ dl.tech{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 24
 dl.tech dt{font-size:10px;color:var(--muted);padding-top:3px}
 dl.tech dd{margin:0;overflow-wrap:anywhere}
 .pending{color:var(--muted);font-style:italic}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.pager button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0;transition:border-color .25s,background .25s}
+.pager button:hover{border-color:var(--text);background:var(--bg-2)}
+.pager button:focus-visible{outline:2px solid var(--accent)}
+.pager button.nx{text-align:right;align-items:flex-end}
+.pager small{font-size:10px;color:var(--muted)}
+.pager b{font-family:var(--font-display);font-weight:600;font-size:clamp(15px,1.3vw,18px);overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--text);color:var(--bg);font-size:12px;padding:10px 16px;border-radius:999px;pointer-events:none;transition:opacity .25s,transform .35s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
+@media (max-width:900px){
+  .contact{grid-template-columns:minmax(0,1fr);align-items:start}
+  .row,.rows .head{grid-template-columns:44px minmax(0,1.6fr) minmax(0,1.2fr) 48px}
+  .row .s,.row .a,.rows .head .s,.rows .head .a{display:none}
+  .navlink{display:none}
+}
 @media (max-width:760px){
   .lockup.hero-lock{flex-direction:column;align-items:flex-start;gap:18px}
   .tools .wrap{grid-template-columns:minmax(0,1fr)}
+  .selects label{flex:1}
   .stats ul{grid-template-columns:1fr 1fr}
   .stats li,.stats li:first-child{border-left:0;padding-left:0;border-top:1px solid var(--line)}
   .stats li:nth-child(-n+2){border-top:0}
   .stats li:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
   .stats li:last-child{grid-column:1/-1;padding-left:0;border-left:0}
-  .selects label{flex:1}
   .detail .layout{grid-template-columns:minmax(0,1fr);margin-top:-20px}
   .detail .poster{max-width:min(260px,70%)}
   .roleRow{grid-template-columns:minmax(0,1fr)}
   dl.tech{grid-template-columns:minmax(0,1fr);gap:2px}
   dl.tech dd{margin-bottom:10px}
-  .bar .pill.hide-s{display:none}
+  .bar .brand b{display:none}
+  .row,.rows .head{grid-template-columns:40px minmax(0,1fr) 44px}
+  .row .c,.rows .head .c{display:none}
 }
-@media (max-width:420px){
-  .lockup .tag{letter-spacing:.28em}
-}
+@media (max-width:520px){ .grid .cover .plat{display:none} }
+@media (max-width:420px){ .lockup .tag{letter-spacing:.28em} }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
@@ -201,18 +318,21 @@ dl.tech dd{margin:0;overflow-wrap:anywhere}
   <symbol id="vm" viewBox="0 0 100 120">
     <path d="M7 36 50 113 93 36" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="31" y="5" width="38" height="58" rx="19" fill="var(--bg)" stroke="currentColor" stroke-width="6.5"/>
-    <g class="bars" stroke="var(--accent)" stroke-width="3.6" stroke-linecap="round">
-      <path d="M39.5 28v10M44.7 22v22M50 16v34M55.3 22v22M60.5 27v12"/>
-    </g>
+    <g stroke="var(--accent)" stroke-width="3.6" stroke-linecap="round"><path d="M39.5 28v10M44.7 22v22M50 16v34M55.3 22v22M60.5 27v12"/></g>
   </symbol>
 </svg>
 
-<header class="bar" id="bar">
+<header class="bar">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Víctor Moral, inicio" id="homeLink"><svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><use href="#vm"/></svg><b>Víctor Moral</b></a>
+    <a class="brand" href="#" aria-label="Víctor Moral" id="homeLink"><svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><use href="#vm"/></svg><b>Víctor Moral</b></a>
     <nav>
-      <a class="pill mono hide-s" href="#trabajos">Trabajos</a>
-      <a class="pill mono solid" href="https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=187599" target="_blank" rel="noopener">eldoblaje.com ↗</a>
+      <a class="navlink mono" href="#trabajos" data-i="navWork"></a>
+      <a class="navlink mono" href="#muestras" data-i="navVoice"></a>
+      <a class="pill mono solid" href="#contacto" data-i="navContact"></a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" class="mono" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="mono" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </nav>
   </div>
 </header>
@@ -221,53 +341,77 @@ dl.tech dd{margin:0;overflow-wrap:anywhere}
   <div class="wrap hero-grid">
     <h1 class="lockup hero-lock">
       <svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><use href="#vm"/></svg>
-      <span>
-        <span class="name">Víctor Moral</span>
-        <span class="tag mono"><span class="dot"></span>Actor de doblaje</span>
-      </span>
+      <span><span class="name">Víctor Moral</span><span class="tag mono"><span class="dot"></span><span data-i="tag"></span></span></span>
     </h1>
-    <p class="lede">Una voz para muchos personajes. Aquí tienes las <strong>películas, series, documentales y animación</strong> en los que he trabajado. Pulsa un cartel para ver la ficha, el personaje y el intérprete original.</p>
+    <p class="lede" data-i="lede"></p>
   </div>
 </section>
 
-<section class="stats" aria-label="Resumen">
-  <div class="wrap"><ul id="stats"></ul></div>
+<section class="stats" aria-label="Resumen"><div class="wrap"><ul id="stats"></ul></div></section>
+
+<section class="block" id="destacados">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="k mono" data-i="featK"></span><h2 data-i="featH"></h2></div>
+      <div class="feat-nav">
+        <button class="round" type="button" id="railPrev" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="round" type="button" id="railNext" aria-label="Siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="rail"></div>
+  </div>
 </section>
 
 <div class="tools" id="trabajos">
   <div class="wrap">
     <label class="search" for="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <span class="sr">Buscar</span><input id="q" type="search" placeholder="Título, actor o personaje" autocomplete="off"></label>
+      <span class="sr">Buscar</span><input id="q" type="search" autocomplete="off"></label>
     <div class="selects">
-      <label for="yearSel"><span class="mono">Año</span><select id="yearSel"><option value="">Todos</option></select></label>
-      <label for="sortSel"><span class="mono">Orden</span><select id="sortSel">
-        <option value="dub">Más recientes</option><option value="old">Más antiguas</option><option value="az">Título A–Z</option></select></label>
+      <label for="yearSel"><span class="mono" data-i="year"></span><select id="yearSel"></select></label>
+      <label for="sortSel"><span class="mono" data-i="order"></span><select id="sortSel"></select></label>
     </div>
-    <div class="chips" id="kindChips" role="group" aria-label="Filtrar por tipo"></div>
+    <div class="chips" id="kindChips" role="group" aria-label="Filtros"></div>
   </div>
 </div>
 
 <main>
   <div class="wrap">
     <div class="list-head">
-      <div><span class="k mono">Mostrando</span><h2 id="listTitle">Todos los trabajos</h2></div>
-      <div class="n"><b id="count">0</b><span class="mono">trabajos</span></div>
+      <div><span class="k mono" data-i="showing"></span><h2 id="listTitle"></h2></div>
+      <div class="right">
+        <div class="n"><b id="count">0</b><span class="mono" data-i="works"></span></div>
+        <div class="views" role="group" aria-label="Vista">
+          <button type="button" class="mono" data-view="grid" aria-pressed="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span data-i="grid"></span></button>
+          <button type="button" class="mono" data-view="list" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="3" rx="1.5"/><rect x="3" y="10.5" width="18" height="3" rx="1.5"/><rect x="3" y="17" width="18" height="3" rx="1.5"/></svg><span data-i="list"></span></button>
+        </div>
+      </div>
     </div>
-    <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>No hay trabajos con estos filtros. Prueba con otra búsqueda.</p>
+    <div id="results"></div>
+    <p class="empty" id="empty" hidden data-i="empty"></p>
   </div>
 </main>
+
+<section class="block" id="muestras">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="k mono" data-i="vK"></span><h2 data-i="vH"></h2><p data-i="vLede"></p></div></div>
+    <div class="years" id="years"></div>
+  </div>
+</section>
+
+<section class="block" id="contacto">
+  <div class="wrap contact">
+    <div class="sec-head"><div><span class="k mono" data-i="cK"></span><h2 id="cBig"></h2><p data-i="cLede"></p></div></div>
+    <div class="clinks" id="clinks"></div>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
     <div class="lockup">
       <svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><use href="#vm"/></svg>
-      <span><span class="name">Víctor Moral</span><span class="tag mono"><span class="dot"></span>Actor de doblaje</span></span>
+      <span><span class="name">Víctor Moral</span><span class="tag mono"><span class="dot"></span><span data-i="tag"></span></span></span>
     </div>
-    <div>
-      <p>Filmografía y repartos: <a href="https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=187599" target="_blank" rel="noopener">ficha de Víctor Moral en eldoblaje.com</a>. El año de cada cartel es el de eldoblaje.com; el estreno original aparece en la ficha.</p>
-      <p>Carteles servidos por <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a>. Este sitio usa la API de TMDB, pero TMDB no lo respalda ni lo certifica. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
-    </div>
+    <div><p data-i="foot1"></p><p data-i="foot2"></p></div>
   </div>
 </footer>
 
@@ -276,9 +420,37 @@ dl.tech dd{margin:0;overflow-wrap:anywhere}
   <div class="glow" id="glow"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle" id="sheet"></div>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-var PROFILE_URL = "https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=187599";
+/* ============================================================
+   ✏️  ZONA EDITABLE
+   Aquí puedes cambiar tus datos de contacto y añadir muestras de voz
+   sin tocar el resto del código.
+   ============================================================ */
+
+/* Contacto: deja "" en lo que no quieras mostrar. */
+var CONTACT = {
+  email: "victorm9399@gmail.com",
+  telefono: "",       // ejemplo: "+34 600 000 000"
+  instagram: "https://www.instagram.com/victormoral_doblaje/",
+  linkedin: "",       // ejemplo: "https://linkedin.com/in/tuusuario"
+  eldoblaje: ""
+};
+
+/* Muestras de voz por año.
+   1. Sube el audio (mp3 o m4a) a una carpeta "audio" de tu repositorio de GitHub.
+   2. Añade una línea dentro del año, por ejemplo:
+      { title: "Reel 2026", detail: "Ficción y animación", file: "audio/reel-2026.mp3" },
+   Los años sin muestras aparecen como "en preparación". */
+var MUESTRAS = [
+  { year: 2026, items: [] },
+  { year: 2024, items: [] },
+  { year: 2023, items: [] },
+  { year: 2022, items: [] },
+  { year: 2021, items: [] }
+];
+
 
 var DATA = [
  { id:"remesa", title:"La remesa mala", season:"2ª temporada", orig:"Star Wars: The Bad Batch", kind:"animacion", format:"Serie animada",
@@ -418,81 +590,301 @@ var LINKS = {
 
 
 
-var KINDS = [["","Todo","Todos los trabajos"],["pelicula","Películas","Películas"],["serie","Series","Series"],["documental","Documentales","Documentales"],["animacion","Animación","Animación"]];
-var KIND_LABEL = {pelicula:"Película",serie:"Serie",documental:"Documental",animacion:"Animación",otro:"Sin clasificar"};
-var VA = "Voces Adicionales";
-var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-var state = {kind:"", year:"", sort:"dub", q:""};
-var $ = function(s){return document.querySelector(s)};
 
+
+/* ============================================================
+   EQUIPO DE DOBLAJE (eldoblaje.com)
+   ============================================================ */
+var DUB = {
+ remesa:{ed:68070, studio:"Iyuno", dir:"Manuel García Guevara", tr:"Quico Rovira-Beleta", aj:"Quico Rovira-Beleta", dist:"Disney+ España"},
+ schumacher:{ed:77554, studio:"VSI Spain", dir:"Sergio Olmo", tr:"Iris Capilla Campomar"},
+ shelter:{ed:75949, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Raúl Rafecas", aj:"Bruno Jordá", dist:"Diamond Films España"},
+ senna:{ed:73045, studio:"Deluxe", dir:"Marta Barbarà", tr:"Francisco Javier Rebollo", aj:"Marta Barbarà", dist:"Netflix España"},
+ accused:{ed:68599, studio:"Tecnison", dir:"Antonio Fernández Muñoz", tr:"Almudena Gotor", aj:"Antonio Fernández Muñoz", dist:"AXN España"},
+ algoterrible:{ed:75951, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Lía Moya", aj:"Bruno Jordá", dist:"Netflix España"},
+ profe:{ed:76381, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Anjana Martínez Tejerina", aj:"Bruno Jordá", dist:"Netflix España"},
+ celo:{ed:76516, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Javier Pérez Alarcón", aj:"Bruno Jordá", dist:"Netflix España"},
+ cuatro:{ed:76587, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Raquel da Silva", aj:"Bruno Jordá", dist:"Netflix España"},
+ "72horas":{ed:76944, studio:"International Sound Studio", dir:"Manuel García Guevara", tr:"Juan Vera Conesa", aj:"Manuel García Guevara", dist:"Netflix España"},
+ susurran:{ed:77153, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Begoña Martínez", aj:"Bruno Jordá", dist:"Netflix España"},
+ mha:{ed:76856, studio:null, dir:"Jordi Navarro (Naro)", tr:"Jordi Navarro (Naro)", aj:"Jordi Navarro (Naro)", dist:"Crunchyroll España"},
+ trabajo:{ed:77580, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Magdalena Sánchez Álvarez", aj:"Bruno Jordá", dist:"Netflix España"},
+ hidden:{ed:69408, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Olga Parera", aj:"Bruno Jordá", dist:"Netflix España"},
+ juego:{ed:69849, studio:"International Sound Studio", dir:"Manuel García Guevara", tr:"Mario Pérez", aj:"Manuel García Guevara", dist:"Netflix España"},
+ hilda:{ed:70461, studio:"Iyuno", dir:"Azucena Díaz", tr:"Esmeralda Barreyro", dist:"Netflix España"},
+ fleishman:{ed:68557, studio:"Iyuno", dir:"Manuel García Guevara", tr:"Alba Mas García", aj:"Maximilian Schübel", dist:"Disney+ España"},
+ ojo:{ed:65016, studio:"SDI Media", dir:"Manuel García Guevara", tr:"Mario Pérez", aj:"Manuel García Guevara", dist:"Disney+ España"}
+};
+
+/* ============================================================
+   VERSIÓN EN INGLÉS
+   ============================================================ */
+var EN = {
+ remesa:{title:"Star Wars: The Bad Batch", synopsis:"Months after the events on Kamino, the Bad Batch, a squad of genetically modified clones, keeps finding its way across a galaxy ruled by the Empire after the fall of the Republic."},
+ schumacher:{title:"Schumacher ’94: Birth of a Legend", synopsis:"The documentary revisits the 1994 Formula 1 season, when Michael Schumacher won his first world title with Benetton: the wins, the controversies around the team, the tragedy at Imola and a championship settled at the very last moment."},
+ shelter:{title:"Shelter", synopsis:"A loner living on a remote island saves a girl from drowning during a storm. Without meaning to, he sets off a chain of violence that forces him to face the choices of his past."},
+ senna:{title:"Senna", synopsis:"A drama about the life and career of Ayrton Senna, from his first races in Formula Ford in England to the tragic crash at Imola, with his rivalries, his private life and his glory in Formula 1."},
+ accused:{title:"Accused", synopsis:"Each episode opens in a courtroom with a defendant whose crime we don't yet know. The story then goes back to show, from their point of view, how an ordinary person ended up there, one bad decision at a time."},
+ algoterrible:{title:"Something Very Bad Is Going to Happen", synopsis:"Rachel is about to marry Nicky and, as the day approaches, she has a growing, anguished feeling that something terrible is going to happen at her wedding."},
+ profe:{title:"Recalé", synopsis:"Eddy, a small-time crook with a huge talent for maths, avoids prison by going undercover as a high-school teacher, where he must find out who a major criminal is."},
+ celo:{title:"Mating Season", synopsis:"An adult animated comedy from the creators of Big Mouth about love, sex and relationships, starring animals."},
+ cuatro:{title:"The Four Seasons", synopsis:"After Nick's death, the group of friends resumes its trips through the year, this time heading to Italy, and wonders how to move on without him."},
+ "72horas":{title:"72 Hours", synopsis:"A 40-year-old advertising executive with a stalled career is added by mistake to a group chat of twenty-somethings and ends up at a bachelor party in Miami trying to save his job."},
+ susurran:{title:"The Whisper Man", synopsis:"A detective returns to a case he thought was closed when a possible copycat of a serial killer appears, and he begins to fear the story never really ended."},
+ mha:{title:"My Hero Academia", synopsis:"Led by Tomura Shigaraki, the former Liberation Army becomes the Paranormal Liberation Front. The students join the pro heroes in an all-out war against the villains."},
+ trabajo:{title:"Un trabajo maldito", synopsis:"Hyuk-jun, drowning in debt, takes a job at an employment agency that promises big money for a few hours' work. But the agency run by the mysterious Mr. S is unlike any other, and its jobs feel like nightmares."},
+ hidden:{title:"Hidden Strike", synopsis:"Two former special-forces soldiers must escort a group of civilians along Baghdad's “Highway of Death” to the Green Zone, and discover that the attack against them hides a multimillion-dollar oil heist."},
+ juego:{title:"Fair Play", synopsis:"An unexpected promotion at a cutthroat hedge fund pushes a newly engaged couple's relationship to the brink, threatening to unravel far more than their engagement."},
+ hilda:{title:"Hilda", synopsis:"The final season of Hilda's adventures leaves the events of the film behind and heads into new territory, with fairies, creatures from Nordic folklore and a stay in the quiet village of Tofoten."},
+ fleishman:{title:"Fleishman Is in Trouble", synopsis:"Toby Fleishman, a newly divorced 41-year-old doctor, dives into app dating with more success than he ever had, until his ex-wife disappears and leaves him in charge of the kids."},
+ ojo:{title:"Hawkeye", synopsis:"In post-Blip New York, Clint Barton just wants to get home to his family for Christmas. But a threat from his past forces him to team up with Kate Bishop, a 22-year-old archer and his biggest fan, to take down a criminal conspiracy."}
+};
+
+var MAP_EN = {
+ /* formatos */
+ "Película":"Film","Serie":"Series","Miniserie":"Miniseries","Serie animada":"Animated series","Serie antológica":"Anthology series","Documental":"Documentary","Anime":"Anime","Serie de TV":"TV series","Serie animada para adultos":"Adult animated series",
+ /* géneros */
+ "Ciencia ficción":"Sci-fi","Acción":"Action","Animación":"Animation","Deporte":"Sports","Fórmula 1":"Formula 1","Thriller":"Thriller","Drama":"Drama","Biográfico":"Biopic","Crimen":"Crime","Judicial":"Legal","Terror":"Horror","Suspense":"Suspense","Comedia":"Comedy","Superhéroes":"Superheroes","Fantasía":"Fantasy","Aventuras":"Adventure","Familiar":"Family","Comedia dramática":"Dramedy",
+ /* créditos */
+ "Desarrollo":"Developed by","Producción":"Production","Dirección":"Directed by","Guion":"Written by","Reparto":"Cast","Productora":"Production company","Creación":"Created by","Producción ejecutiva":"Executive producers","Basada en":"Based on","Reparto original":"Original cast","Obra original":"Original work","Arcos":"Story arcs","Dirección y guion":"Written and directed by","Festival":"Festival",
+ /* valores */
+ "la serie británica de Jimmy McGovern":"the British series by Jimmy McGovern","la película de 1981":"the 1981 film","la novela de Alex North (2019)":"the novel by Alex North (2019)","Guerra de Liberación Paranormal y Héroe Oscuro":"Paranormal Liberation War and Dark Hero","Luke Pearson, a partir de sus novelas gráficas":"Luke Pearson, based on his graphic novels","Taffy Brodesser-Akner, a partir de su novela":"Taffy Brodesser-Akner, based on her novel","Valerie Faris y Jonathan Dayton, entre otros":"Valerie Faris, Jonathan Dayton and others",
+ /* plataformas */
+ "Cines":"In theaters","Disney+ (FX en Hulu)":"Disney+ (FX on Hulu)",
+ /* personajes */
+ "Voces Adicionales":"Additional Voices","Soldado clon 4 (2x02)":"Clone trooper 4 (2x02)","Portero":"Doorman","Fiscal Halloway (1x15)":"Prosecutor Halloway (1x15)",
+ /* temporadas */
+ "1ª temporada":"Season 1","2ª temporada":"Season 2","3ª temporada":"Season 3","6ª temporada":"Season 6"
+};
+var COUNTRY_EN = {"Estados Unidos":"United States","Alemania":"Germany","Brasil":"Brazil","Francia":"France","Japón":"Japan","Corea del Sur":"South Korea","China":"China","Reino Unido":"United Kingdom","Canadá":"Canada"};
+var MONTHS = {enero:"January",febrero:"February",marzo:"March",abril:"April",mayo:"May",junio:"June",julio:"July",agosto:"August",septiembre:"September",octubre:"October",noviembre:"November",diciembre:"December"};
+
+var UI = {
+ es:{
+  navWork:"Trabajos", navVoice:"Muestras", navContact:"Contacto",
+  lede:"Una voz para muchos personajes. Aquí tienes las <strong>películas, series, documentales y animación</strong> en los que he trabajado. Pulsa un cartel para ver la ficha, el personaje y el intérprete original.",
+  sWorks:"Trabajos", sFilms:"Películas", sSeries:"Series", sAnim:"Animación y documental", sRoles:"intervenciones",
+  featK:"Papeles con nombre", featH:"Personajes destacados", voiceOf:"Voz de",
+  search:"Título, actor, personaje o estudio", year:"Año", order:"Orden", all:"Todos",
+  oNew:"Más recientes", oOld:"Más antiguas", oAZ:"Título A–Z",
+  kAll:"Todo", kFilm:"Películas", kSeries:"Series", kDoc:"Documentales", kAnim:"Animación", onlyRoles:"Solo personajes",
+  showing:"Mostrando", allWorks:"Todos los trabajos", results:"Resultados", rolesOnly:"Personajes", works:"trabajos",
+  grid:"Carteles", list:"Lista", empty:"No hay trabajos con estos filtros. Prueba con otra búsqueda.",
+  thTitle:"Producción", thRole:"Personaje", thActor:"Actor original", thStudio:"Estudio", thYear:"Año",
+  myWork:"Mi trabajo", character:"Personaje", origActor:"Actor original", synopsis:"Sinopsis", tech:"Ficha técnica", dubTeam:"Equipo de doblaje",
+  pending:"Sinopsis pendiente de confirmar.", none:"Sin acreditar",
+  tType:"Tipo", tOrig:"Título original", tRelease:"Estreno original", tDub:"Año de grabación", tPlat:"Plataforma", tCountry:"País", tRun:"Duración",
+  dStudio:"Estudio de doblaje", dDir:"Dirección de doblaje", dTr:"Traducción", dAj:"Ajuste", dDist:"Distribuidora en España", unspecified:"No especificado",
+  tmdb:"Ficha en TMDB", eld:"Ficha en eldoblaje.com", copy:"Copiar enlace", copied:"Enlace copiado", prev:"Anterior", next:"Siguiente", close:"Cerrar ficha",
+  vK:"Muestras de voz", vH:"Escucha mi voz, año a año", vLede:"Una selección de mi trabajo de cada temporada.", vSoon:"Muestra en preparación", vSoonText:"Pronto podrás escuchar aquí mi trabajo de este año.", play:"Reproducir", pause:"Pausa",
+  cK:"Contacto", cH:"¿Trabajamos juntos?", cLede:"Para castings, pruebas de voz o cualquier proyecto de doblaje y locución, escríbeme.", cMail:"Correo", cCopy:"Copiar", cCopied:"Copiado", cProfile:"Perfil en eldoblaje.com", cPending:"Escríbeme a través de mi perfil en eldoblaje.com.",
+  foot1:'Filmografía y repartos: <a href="'+'https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=187599'+'" target="_blank" rel="noopener">ficha de Víctor Moral en eldoblaje.com</a>. El año de cada cartel es el de grabación del doblaje; el estreno original aparece en la ficha.',
+  foot2:'Carteles servidos por <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a>. Este sitio usa la API de TMDB, pero TMDB no lo respalda ni lo certifica.',
+  tag:"Actor de doblaje", open:"Abrir ficha de"
+ },
+ en:{
+  navWork:"Work", navVoice:"Voice reels", navContact:"Contact",
+  lede:"One voice, many characters. These are the <strong>films, series, documentaries and animation</strong> I've dubbed into Spanish. Tap a poster to see the details, my character and the original actor.",
+  sWorks:"Credits", sFilms:"Films", sSeries:"Series", sAnim:"Animation and documentary", sRoles:"roles",
+  featK:"Named roles", featH:"Featured characters", voiceOf:"Voicing",
+  search:"Title, actor, character or studio", year:"Year", order:"Sort", all:"All",
+  oNew:"Newest", oOld:"Oldest", oAZ:"Title A–Z",
+  kAll:"All", kFilm:"Films", kSeries:"Series", kDoc:"Documentaries", kAnim:"Animation", onlyRoles:"Named roles only",
+  showing:"Showing", allWorks:"All credits", results:"Results", rolesOnly:"Named roles", works:"credits",
+  grid:"Posters", list:"List", empty:"No credits match these filters. Try another search.",
+  thTitle:"Production", thRole:"Character", thActor:"Original actor", thStudio:"Studio", thYear:"Year",
+  myWork:"My role", character:"Character", origActor:"Original actor", synopsis:"Synopsis", tech:"Details", dubTeam:"Dubbing team",
+  pending:"Synopsis to be confirmed.", none:"Uncredited",
+  tType:"Type", tOrig:"Original title", tRelease:"Original release", tDub:"Dubbing year", tPlat:"Platform", tCountry:"Country", tRun:"Length",
+  dStudio:"Dubbing studio", dDir:"Dubbing director", dTr:"Translation", dAj:"Adaptation", dDist:"Spanish distributor", unspecified:"Not specified",
+  tmdb:"View on TMDB", eld:"View on eldoblaje.com", copy:"Copy link", copied:"Link copied", prev:"Previous", next:"Next", close:"Close",
+  vK:"Voice reels", vH:"Hear my voice, year by year", vLede:"A selection of my work from each season.", vSoon:"Reel coming soon", vSoonText:"My work from this year will be available here soon.", play:"Play", pause:"Pause",
+  cK:"Contact", cH:"Let's work together", cLede:"For castings, voice tests or any dubbing and voice-over project, get in touch.", cMail:"Email", cCopy:"Copy", cCopied:"Copied", cProfile:"eldoblaje.com profile", cPending:"Contact me through my eldoblaje.com profile.",
+  foot1:'Credits and casts: <a href="https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=187599" target="_blank" rel="noopener">Víctor Moral on eldoblaje.com</a>. The year on each poster is the year the Spanish dub was recorded; the original release date is in the details.',
+  foot2:'Posters provided by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.',
+  tag:"Spanish voice actor", open:"Open details for"
+ }
+};
+
+
+/* ============================================================
+   LÓGICA
+   ============================================================ */
+var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var VA = "Voces Adicionales";
+var state = {kind:"", year:"", sort:"dub", q:"", roles:false, view:"grid"};
+var LANG = "es";
+try{ LANG = localStorage.getItem("vm-lang") || "es"; }catch(e){}
+try{ state.view = localStorage.getItem("vm-view") || "grid"; }catch(e){}
+var $ = function(s){return document.querySelector(s)};
+function t(k){ return (UI[LANG]&&UI[LANG][k]) || UI.es[k] || k; }
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
 function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return Math.abs(h)}
-function storeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function storeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function storeDel(k){try{localStorage.removeItem(k)}catch(e){}}
-function fullTitle(p){return p.title+(p.season?" ("+p.season+")":"")}
-function rolesNamed(p){return p.roles.filter(function(r){return r.a}).length}
-function roleLine(p){
-  var chars = p.roles.filter(function(r){return r.c!==VA}).map(function(r){return r.c.replace(/\s*\(\d+x\d+\)$/,"")});
-  return chars.length ? chars.join(", ") : VA;
-}
 function byId(id){return DATA.filter(function(x){return x.id===id})[0]}
-function posterURL(p,size){
-  return TMDB[p.id] ? "https://image.tmdb.org/t/p/"+size+TMDB[p.id][0] : null;
-}
-function tmdbPage(id){var t=TMDB[id];return t?"https://www.themoviedb.org/"+t[1]+"/"+t[2]+"?language=es-ES":null}
-var ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
-function coverHTML(p, big){
+/* traducción de valores */
+function tr(s){ if(s==null) return s; if(LANG!=="en") return s; return MAP_EN[s] || s; }
+function trNames(s){ if(LANG!=="en"||!s) return s; return MAP_EN[s] || String(s).replace(/ y /g," and "); }
+function trCountry(s){ if(LANG!=="en"||!s) return s; return s.split(" / ").map(function(c){return COUNTRY_EN[c]||c}).join(" / "); }
+function trRelease(s){
+  if(LANG!=="en"||!s) return s;
+  var m = String(s).match(/^(\d+) de (\w+) de (\d{4})$/);
+  return m ? (MONTHS[m[2]]||m[2])+" "+m[1]+", "+m[3] : s;
+}
+function trRuntime(s){
+  if(LANG!=="en"||!s) return s;
+  return String(s).replace(/ y un especial de (\d+) min/," and a $1-min special").replace(/por episodio/,"per episode").replace(/episodios/g,"episodes");
+}
+var KIND_ES = {pelicula:"Película",serie:"Serie",documental:"Documental",animacion:"Animación",otro:"Sin clasificar"};
+var KIND_EN = {pelicula:"Film",serie:"Series",documental:"Documentary",animacion:"Animation",otro:"Unclassified"};
+function kindLabel(k){ return (LANG==="en"?KIND_EN:KIND_ES)[k]; }
+function titleOf(p){ return LANG==="en" && EN[p.id] ? EN[p.id].title : p.title; }
+function synopsisOf(p){ return LANG==="en" && EN[p.id] ? EN[p.id].synopsis : p.synopsis; }
+function fullTitle(p){ return titleOf(p)+(p.season?" ("+tr(p.season)+")":""); }
+function plat(p){ return p.platform ? tr(p.platform).split(" (")[0] : ""; }
+function named(p){ return p.roles.filter(function(r){return r.c!==VA}); }
+function roleLine(p){
+  var ch = named(p).map(function(r){return tr(r.c).replace(/\s*\(\d+x\d+\)$/,"")});
+  return ch.length ? ch.join(", ") : tr(VA);
+}
+function posterURL(p,size){ return TMDB[p.id] ? "https://image.tmdb.org/t/p/"+size+TMDB[p.id][0] : null; }
+function tmdbPage(id){var x=TMDB[id];return x?"https://www.themoviedb.org/"+x[1]+"/"+x[2]+"?language="+(LANG==="en"?"en-US":"es-ES"):null}
+function eldPage(id){return DUB[id] ? "https://www.eldoblaje.com/datos/FichaPelicula.asp?id="+DUB[id].ed : null}
+var ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+var PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+var PAUSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+
+function toast(msg){ var el=$("#toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove("show")},1800); }
+function copyText(text, okMsg){
+  var done=function(){ toast(okMsg); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text); done(); }); }
+  else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){ var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy")}catch(e){} ta.remove(); }
+
+function coverHTML(p, opts){
+  opts = opts||{};
   var h = hash(p.id), h1 = h%360, h2 = (h1+40+(h%60))%360;
   var bg = 'linear-gradient(160deg,hsl('+h1+' 45% 28%),hsl('+h2+' 50% 12%))';
-  var src = posterURL(p, big?'w500':'w342');
-  var img = src ? '<img src="'+src+'" alt="Cartel de '+esc(p.title)+'" '+(big?'':'loading="lazy" ')+'decoding="async" onerror="this.remove()">' : '';
-  var plat = p.platform ? '<span class="plat">'+esc(p.platform.split(" (")[0])+'</span>' : '';
-  return '<div class="cover" style="background:'+bg+'">'+img+plat+
-    '<div class="art"><span class="k mono">'+esc(KIND_LABEL[p.kind])+'</span><span class="t">'+esc(p.title)+'</span><span></span></div>'+
-    (big?'':'<span class="yr">'+(p.dub||"s/f")+'</span>')+'</div>';
+  var src = posterURL(p, opts.size||'w342');
+  var img = src ? '<img src="'+src+'" alt="" '+(opts.eager?'':'loading="lazy" ')+'decoding="async" onerror="this.remove()">' : '';
+  return '<div class="cover" style="background:'+bg+'">'+img+
+    (opts.plat!==false && p.platform ? '<span class="plat">'+esc(plat(p))+'</span>' : '')+
+    (opts.star ? '<span class="star-badge">'+esc(t("character"))+'</span>' : '')+
+    '<div class="art"><span class="k mono">'+esc(kindLabel(p.kind))+'</span><span class="t">'+esc(titleOf(p))+'</span><span></span></div>'+
+    (opts.year===false?'':'<span class="yr">'+(p.dub||"s/f")+'</span>')+'</div>';
 }
 
-/* ---------- listado ---------- */
+/* ---------- textos fijos ---------- */
+function applyTexts(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i")); });
+  $("#q").placeholder = t("search");
+  $("#sortSel").innerHTML = '<option value="dub">'+t("oNew")+'</option><option value="old">'+t("oOld")+'</option><option value="az">'+t("oAZ")+'</option>';
+  $("#sortSel").value = state.sort;
+  var ys = yearsList();
+  $("#yearSel").innerHTML = '<option value="">'+t("all")+'</option>'+ys.map(function(y){return '<option>'+y+'</option>'}).join("");
+  $("#yearSel").value = state.year;
+  $("#railPrev").setAttribute("aria-label",t("prev")); $("#railNext").setAttribute("aria-label",t("next"));
+  document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang")===LANG)); });
+  $("#cBig").innerHTML = LANG==="en" ? "Let’s work <span>together</span>" : "¿Trabajamos <span>juntos?</span>";
+}
+function yearsList(){ var y={}; DATA.forEach(function(p){ if(p.dub) y[p.dub]=1; }); return Object.keys(y).sort(function(a,b){return b-a}); }
+
+/* ---------- cifras ---------- */
+function renderStats(first){
+  var kinds={}; DATA.forEach(function(p){ kinds[p.kind]=(kinds[p.kind]||0)+1; });
+  var ys = yearsList(), total = DATA.reduce(function(n,p){return n+p.roles.length},0);
+  var items = [[DATA.length,t("sWorks")],[kinds.pelicula||0,t("sFilms")],[kinds.serie||0,t("sSeries")],[(kinds.animacion||0)+(kinds.documental||0),t("sAnim")]];
+  $("#stats").innerHTML = items.map(function(x){ return '<li><b data-n="'+x[0]+'">'+x[0]+'</b><span class="mono">'+esc(x[1])+'</span></li>'; }).join("")+
+    '<li><b class="years">'+ys[ys.length-1]+'–'+String(ys[0]).slice(2)+'</b><span class="mono">'+total+' '+esc(t("sRoles"))+'</span></li>';
+  if(first && !REDUCED) document.querySelectorAll("#stats b[data-n]").forEach(function(b){ var n=+b.getAttribute("data-n"); b.textContent="0"; setTimeout(function(){countTo(b,n)},250); });
+}
+
+/* ---------- personajes destacados ---------- */
+function featuredList(){
+  var out=[];
+  DATA.slice().sort(function(a,b){return (b.dub||0)-(a.dub||0)}).forEach(function(p){
+    named(p).forEach(function(r){ out.push({p:p,r:r}); });
+  });
+  return out;
+}
+function renderRail(){
+  $("#rail").innerHTML = featuredList().map(function(x){
+    var ch = tr(x.r.c).replace(/\s*\((\d+x\d+)\)$/,"");
+    var ep = (x.r.c.match(/\((\d+x\d+)\)$/)||[])[1];
+    return '<button class="feat" type="button" data-id="'+x.p.id+'" aria-label="'+esc(t("open")+" "+fullTitle(x.p))+'">'+coverHTML(x.p,{year:false,plat:false})+
+      '<span class="txt"><span><span class="ch">'+esc(ch)+'</span>'+
+      (x.r.a?'<p class="vo">'+esc(t("voiceOf"))+' <b>'+esc(x.r.a)+'</b></p>':'')+'</span>'+
+      '<span class="pr mono">'+esc(fullTitle(x.p))+(ep?' · '+ep:'')+' · '+x.p.dub+'</span></span></button>';
+  }).join("");
+}
+
+/* ---------- catálogo ---------- */
 function filtered(){
   var q = norm(state.q);
   var list = DATA.filter(function(p){
     if(state.kind && p.kind!==state.kind) return false;
     if(state.year && String(p.dub)!==state.year) return false;
+    if(state.roles && !named(p).length) return false;
     if(q){
-      var hay = norm([p.title,p.orig,p.season,p.synopsis,p.platform].concat(p.roles.map(function(r){return r.c+" "+(r.a||"")})).concat(p.credits.map(function(c){return c[1]})).join(" "));
+      var d = DUB[p.id]||{};
+      var hay = norm([p.title,EN[p.id]&&EN[p.id].title,p.orig,p.season,p.synopsis,p.platform,d.studio,d.dir,d.tr,d.aj]
+        .concat(p.roles.map(function(r){return r.c+" "+tr(r.c)+" "+(r.a||"")}))
+        .concat(p.credits.map(function(c){return c[1]})).join(" "));
       if(hay.indexOf(q)<0) return false;
     }
     return true;
   });
   list.sort(function(a,b){
-    if(state.sort==="az") return a.title.localeCompare(b.title,"es");
+    if(state.sort==="az") return titleOf(a).localeCompare(titleOf(b),LANG);
     var ya=a.dub||0, yb=b.dub||0;
-    if(state.sort==="old") return ya-yb || a.title.localeCompare(b.title,"es");
-    return yb-ya || a.title.localeCompare(b.title,"es");
+    if(state.sort==="old") return ya-yb || titleOf(a).localeCompare(titleOf(b),LANG);
+    return yb-ya || titleOf(a).localeCompare(titleOf(b),LANG);
   });
   return list;
 }
-
+function renderChips(){
+  var kinds={}; DATA.forEach(function(p){ kinds[p.kind]=(kinds[p.kind]||0)+1; });
+  var nRoles = DATA.filter(function(p){return named(p).length}).length;
+  var K = [["","kAll",DATA.length],["pelicula","kFilm",kinds.pelicula||0],["serie","kSeries",kinds.serie||0],["documental","kDoc",kinds.documental||0],["animacion","kAnim",kinds.animacion||0]];
+  $("#kindChips").innerHTML = K.map(function(k){
+    return '<button class="chip" type="button" data-kind="'+k[0]+'" aria-pressed="'+(state.kind===k[0])+'">'+esc(t(k[1]))+' <small>'+k[2]+'</small></button>';
+  }).join("")+'<span class="sep" aria-hidden="true"></span><button class="chip star" type="button" id="rolesChip" aria-pressed="'+state.roles+'">★ '+esc(t("onlyRoles"))+' <small>'+nRoles+'</small></button>';
+}
+var currentList = [];
 function render(animate){
-  var list = filtered();
-  var grid = $("#grid");
-  grid.innerHTML = list.map(function(p){
-    var meta = esc(KIND_LABEL[p.kind]) + (p.platform?" · "+esc(p.platform.split(" (")[0]):"");
-    return '<button class="card" type="button" data-id="'+p.id+'" aria-label="Abrir ficha de '+esc(fullTitle(p))+'">'+coverHTML(p)+
-      '<span class="info"><h3>'+esc(fullTitle(p))+'</h3><span class="go">'+ARROW+'</span>'+
-      '<p class="role">'+esc(roleLine(p))+'</p><p class="meta mono">'+meta+'</p></span></button>';
-  }).join("");
+  var list = currentList = filtered();
+  var box = $("#results");
+  if(state.view==="list"){
+    box.innerHTML = '<div class="rows"><div class="head mono"><span></span><span>'+esc(t("thTitle"))+'</span><span class="c">'+esc(t("thRole"))+'</span><span class="a">'+esc(t("thActor"))+'</span><span class="s">'+esc(t("thStudio"))+'</span><span>'+esc(t("thYear"))+'</span></div>'+
+      list.map(function(p){
+        var n = named(p), d = DUB[p.id]||{};
+        var actors = n.map(function(r){return r.a}).filter(Boolean).join(", ");
+        return '<button class="row item" type="button" data-id="'+p.id+'" aria-label="'+esc(t("open")+" "+fullTitle(p))+'">'+coverHTML(p,{year:false,plat:false})+
+          '<span><b>'+esc(fullTitle(p))+'</b><small>'+esc(tr(p.format))+(p.platform?' · '+esc(plat(p)):'')+'</small></span>'+
+          '<span class="c'+(n.length?'':' va')+'">'+esc(roleLine(p))+'</span>'+
+          '<span class="a">'+(actors?esc(actors):'<span style="color:var(--muted)">—</span>')+'</span>'+
+          '<span class="s">'+esc(d.studio||"—")+'</span>'+
+          '<span class="y">'+(p.dub||"")+'</span></button>';
+      }).join("")+'</div>';
+  } else {
+    box.innerHTML = '<div class="grid">'+list.map(function(p){
+      var n = named(p).length;
+      return '<button class="card item" type="button" data-id="'+p.id+'" aria-label="'+esc(t("open")+" "+fullTitle(p))+'">'+coverHTML(p,{star:n>0})+
+        '<span class="info"><h3>'+esc(fullTitle(p))+'</h3><span class="go">'+ARROW+'</span>'+
+        '<p class="role'+(n?'':' va')+'">'+esc(roleLine(p))+'</p><p class="meta mono">'+esc(kindLabel(p.kind))+(p.platform?' · '+esc(plat(p)):'')+'</p></span></button>';
+    }).join("")+'</div>';
+  }
   $("#empty").hidden = list.length>0;
-  var k = KINDS.filter(function(x){return x[0]===state.kind})[0];
-  $("#listTitle").textContent = (state.q? "Resultados" : k[2]) + (state.year? " · "+state.year : "");
+  var K = {"":"allWorks",pelicula:"kFilm",serie:"kSeries",documental:"kDoc",animacion:"kAnim"};
+  var title = state.q ? t("results") : (state.roles && !state.kind ? t("rolesOnly") : t(K[state.kind]));
+  $("#listTitle").textContent = title + (state.year ? " · "+state.year : "");
   countTo($("#count"), list.length);
-  if(animate!==false && !REDUCED && grid.animate){
-    Array.prototype.forEach.call(grid.children, function(el,i){
-      el.animate([{opacity:0,transform:"translateY(28px) scale(.98)"},{opacity:1,transform:"none"}],
-        {duration:600,delay:Math.min(i,12)*45,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"});
+  if(animate!==false && !REDUCED && box.animate){
+    box.querySelectorAll(".item").forEach(function(el,i){
+      el.animate([{opacity:0,transform:"translateY(24px)"},{opacity:1,transform:"none"}],{duration:560,delay:Math.min(i,12)*40,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"});
     });
   }
 }
@@ -500,176 +892,282 @@ function countTo(el, to){
   var from = parseInt(el.textContent,10)||0;
   if(REDUCED || from===to){el.textContent=to;return}
   var t0 = performance.now(), d = 450;
-  (function step(t){var k=Math.min(1,(t-t0)/d);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0);
+  (function step(now){var k=Math.min(1,(now-t0)/d);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0);
 }
 
-/* ---------- ficha con transición desde el cartel ---------- */
-var openId = null, originCard = null, busy = false;
-
-function sheetHTML(p){
-  var tech = [["Tipo",p.format],["Título original",p.orig],["Estreno original",p.release||p.year],["Año en eldoblaje.com",p.dub],["Plataforma",p.platform],["País",p.country],["Duración",p.runtime]].concat(p.credits);
-  var techHTML = tech.filter(function(r){return r[1]}).map(function(r){return '<dt class="mono">'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join("");
-  var tags = '<li class="hot">'+esc(KIND_LABEL[p.kind])+'</li>'+p.genres.map(function(g){return '<li>'+esc(g)+'</li>'}).join("");
-  var roles = p.roles.map(function(r){
-    var actor = r.a ? esc(r.a) : '<span class="none">'+(r.c===VA?'—':'Sin acreditar')+'</span>';
-    return '<div class="roleRow"><div><small class="mono">Personaje</small><b>'+esc(r.c)+'</b></div><div><small class="mono">Actor original</small><b>'+actor+'</b></div></div>';
+/* ---------- muestras de voz ---------- */
+var audioEl = null, playingBtn = null;
+function renderYears(){
+  $("#years").innerHTML = MUESTRAS.map(function(y){
+    if(!y.items || !y.items.length){
+      var bars = ""; for(var i=0;i<22;i++){ bars += '<i style="height:'+(20+((i*37)%70))+'%"></i>'; }
+      return '<div class="ycard soon"><div class="yh"><b>'+y.year+'</b><span class="mono">'+esc(t("vSoon"))+'</span></div><div class="soon-w" aria-hidden="true">'+bars+'</div><p>'+esc(t("vSoonText"))+'</p></div>';
+    }
+    return '<div class="ycard"><div class="yh"><b>'+y.year+'</b><span class="mono">'+y.items.length+'</span></div>'+
+      y.items.map(function(it,i){
+        var bars=""; for(var j=0;j<48;j++){ bars += '<i style="height:'+(25+((j*53+i*17)%75))+'%"></i>'; }
+        return '<div class="track" data-src="'+esc(it.file)+'"><button class="pp" type="button" aria-label="'+esc(t("play")+": "+it.title)+'">'+PLAY+'</button>'+
+          '<div><p class="tt">'+esc(it.title)+'</p>'+(it.detail?'<p class="td">'+esc(it.detail)+'</p>':'')+'</div>'+
+          '<div class="bar2"><div class="prog" role="slider" aria-label="'+esc(it.title)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">'+bars+'</div><span class="time">0:00</span></div></div>';
+      }).join("")+'</div>';
   }).join("");
-  var links = (tmdbPage(p.id)?'<a class="pill" href="'+tmdbPage(p.id)+'" target="_blank" rel="noopener">Ficha en TMDB '+ARROW+'</a>':'')+
-    (LINKS[p.id]?'<a class="pill" href="'+LINKS[p.id][1]+'" target="_blank" rel="noopener">'+esc(LINKS[p.id][0])+' '+ARROW+'</a>':'');
-  return '<button class="close" type="button" id="closeBtn" aria-label="Cerrar ficha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'+
-    '<div class="layout"><div class="poster" data-s>'+coverHTML(p,true)+'<div class="links">'+links+'</div></div>'+
+}
+function fmt(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function paint(track, frac){
+  var bars = track.querySelectorAll(".prog i"), n = Math.round(frac*bars.length);
+  bars.forEach(function(b,i){ b.classList.toggle("on", i<n); });
+  track.querySelector(".prog").setAttribute("aria-valuenow", String(Math.round(frac*100)));
+}
+function stopCurrent(){
+  if(!audioEl) return;
+  audioEl.pause();
+  if(playingBtn){ playingBtn.innerHTML = PLAY; playingBtn.setAttribute("aria-label", t("play")); }
+}
+function toggleTrack(track){
+  var btn = track.querySelector(".pp"), src = track.getAttribute("data-src");
+  if(audioEl && audioEl.dataset.src===src){
+    if(audioEl.paused){ audioEl.play().catch(function(){}); btn.innerHTML=PAUSE; btn.setAttribute("aria-label",t("pause")); }
+    else { audioEl.pause(); btn.innerHTML=PLAY; btn.setAttribute("aria-label",t("play")); }
+    return;
+  }
+  stopCurrent();
+  audioEl = new Audio(src); audioEl.dataset.src = src; playingBtn = btn;
+  var time = track.querySelector(".time");
+  audioEl.addEventListener("timeupdate", function(){ paint(track, audioEl.currentTime/(audioEl.duration||1)); time.textContent = fmt(audioEl.currentTime)+" / "+fmt(audioEl.duration); });
+  audioEl.addEventListener("ended", function(){ btn.innerHTML=PLAY; paint(track,0); });
+  audioEl.addEventListener("error", function(){ btn.innerHTML=PLAY; time.textContent = "—"; });
+  audioEl.play().catch(function(){});
+  btn.innerHTML = PAUSE; btn.setAttribute("aria-label",t("pause"));
+}
+function seek(track, e){
+  var src = track.getAttribute("data-src");
+  if(!audioEl || audioEl.dataset.src!==src) toggleTrack(track);
+  var r = track.querySelector(".prog").getBoundingClientRect();
+  var f = Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+  var go = function(){ if(audioEl.duration) audioEl.currentTime = f*audioEl.duration; };
+  if(audioEl.readyState>0) go(); else audioEl.addEventListener("loadedmetadata", go, {once:true});
+}
+
+/* ---------- contacto ---------- */
+function renderContact(){
+  var c = CONTACT, rows = [];
+  if(c.email) rows.push('<div class="clink"><span><small class="mono">'+esc(t("cMail"))+'</small><b><a href="mailto:'+esc(c.email)+'" style="text-decoration:none">'+esc(c.email)+'</a></b></span><button class="go" type="button" id="copyMail">'+esc(t("cCopy"))+'</button></div>');
+  if(c.telefono) rows.push('<a class="clink" href="tel:'+esc(c.telefono.replace(/\s/g,""))+'"><span><small class="mono">Tel.</small><b>'+esc(c.telefono)+'</b></span><span class="go">'+ARROW+'</span></a>');
+  if(c.instagram) rows.push('<a class="clink" href="'+esc(c.instagram)+'" target="_blank" rel="noopener"><span><small class="mono">Instagram</small><b>'+esc(c.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//,"@").replace(/\/$/,""))+'</b></span><span class="go">'+ARROW+'</span></a>');
+  if(c.linkedin) rows.push('<a class="clink" href="'+esc(c.linkedin)+'" target="_blank" rel="noopener"><span><small class="mono">LinkedIn</small><b>Víctor Moral</b></span><span class="go">'+ARROW+'</span></a>');
+  if(c.eldoblaje) rows.push('<a class="clink" href="'+esc(c.eldoblaje)+'" target="_blank" rel="noopener"><span><small class="mono">eldoblaje.com</small><b>'+esc(c.email?t("cProfile"):t("cPending"))+'</b></span><span class="go">'+ARROW+'</span></a>');
+  $("#clinks").innerHTML = rows.join("");
+  var cm = $("#copyMail"); if(cm) cm.addEventListener("click", function(){ copyText(c.email, t("cCopied")); });
+}
+
+/* ---------- ficha ---------- */
+var openId = null, busy = false;
+function sheetHTML(p){
+  var tech = [[t("tType"),tr(p.format)],[t("tOrig"),p.orig],[t("tRelease"),trRelease(p.release)||p.year],[t("tPlat"),tr(p.platform)],[t("tCountry"),trCountry(p.country)],[t("tRun"),trRuntime(p.runtime)]]
+    .concat(p.credits.map(function(c){return [tr(c[0]), trNames(c[1])]}));
+  var d = DUB[p.id]||{};
+  var dub = [[t("dStudio"),d.studio||t("unspecified")],[t("dDir"),d.dir],[t("dTr"),d.tr],[t("dAj"),d.aj],[t("dDist"),d.dist],[t("tDub"),p.dub]];
+  var dl = function(rows){ return rows.filter(function(r){return r[1]}).map(function(r){return '<dt class="mono">'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join(""); };
+  var tags = '<li class="hot">'+esc(kindLabel(p.kind))+'</li>'+p.genres.map(function(g){return '<li>'+esc(tr(g))+'</li>'}).join("");
+  var roles = p.roles.slice().sort(function(a,b){return (a.c===VA)-(b.c===VA)}).map(function(r){
+    var isNamed = r.c!==VA;
+    var actor = r.a ? esc(r.a) : '<span class="none">'+(isNamed?esc(t("none")):'—')+'</span>';
+    return '<div class="roleRow'+(isNamed?' named':'')+'"><div><small class="mono">'+esc(t("character"))+'</small><b class="chn">'+esc(tr(r.c))+'</b></div><div><small class="mono">'+esc(t("origActor"))+'</small><b>'+actor+'</b></div></div>';
+  }).join("");
+  var idx = currentList.indexOf(p), list = currentList.length ? currentList : DATA;
+  if(idx<0){ list = DATA; idx = DATA.indexOf(p); }
+  var prev = list[(idx-1+list.length)%list.length], next = list[(idx+1)%list.length];
+  var links = (tmdbPage(p.id)?'<a class="pill" href="'+tmdbPage(p.id)+'" target="_blank" rel="noopener">'+esc(t("tmdb"))+' '+ARROW+'</a>':'')+
+    (eldPage(p.id)?'<a class="pill" href="'+eldPage(p.id)+'" target="_blank" rel="noopener">'+esc(t("eld"))+' '+ARROW+'</a>':'')+
+    (LINKS[p.id]?'<a class="pill" href="'+LINKS[p.id][1]+'" target="_blank" rel="noopener">'+esc(LANG==="en"?LINKS[p.id][0].replace(/^Ver en /,"Watch on ").replace(/^Ver ficha en /,"View on "):LINKS[p.id][0])+' '+ARROW+'</a>':'')+
+    '<button class="pill" type="button" id="copyLink">'+esc(t("copy"))+' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></button>';
+  return '<div class="top">'+
+      '<button class="round" type="button" id="prevBtn" aria-label="'+esc(t("prev"))+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>'+
+      '<button class="round" type="button" id="nextBtn" aria-label="'+esc(t("next"))+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'+
+      '<button class="round x" type="button" id="closeBtn" aria-label="'+esc(t("close"))+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
+    '<div class="layout"><div class="poster" data-s>'+coverHTML(p,{size:"w500",eager:true,year:false})+'<div class="links">'+links+'</div></div>'+
     '<div class="body">'+
-      '<span class="mono" data-s style="font-size:11px;color:var(--accent);display:block">'+esc(p.format)+(p.season?' · '+esc(p.season):'')+'</span>'+
-      '<h2 id="dTitle" data-s>'+esc(p.title)+'</h2>'+
-      (p.orig&&p.orig!==p.title?'<p class="sub" data-s>'+esc(p.orig)+'</p>':'')+
+      '<span class="mono" data-s style="font-size:11px;color:var(--accent);display:block">'+esc(tr(p.format))+(p.season?' · '+esc(tr(p.season)):'')+' · '+p.dub+'</span>'+
+      '<h2 id="dTitle" data-s>'+esc(titleOf(p))+'</h2>'+
+      ((LANG==="en"?p.title:p.orig)&&(LANG==="en"?p.title:p.orig)!==titleOf(p)?'<p class="sub" data-s>'+esc(LANG==="en"?p.title+" (Spanish title)":p.orig)+'</p>':'')+
       '<ul class="tags" data-s>'+tags+'</ul>'+
-      '<section class="sec" data-s><h4 class="mono">Mi trabajo</h4><div class="roles">'+roles+'</div></section>'+
-      '<section class="sec" data-s><h4 class="mono">Sinopsis</h4>'+(p.synopsis?'<p>'+esc(p.synopsis)+'</p>':'<p class="pending">Sinopsis pendiente de confirmar.</p>')+'</section>'+
-      '<section class="sec" data-s><h4 class="mono">Ficha técnica</h4><dl class="tech">'+techHTML+'</dl></section>'+
+      '<section class="sec" data-s><h4 class="mono">'+esc(t("myWork"))+'</h4><div class="roles">'+roles+'</div></section>'+
+      '<section class="sec" data-s><h4 class="mono">'+esc(t("synopsis"))+'</h4>'+(synopsisOf(p)?'<p>'+esc(synopsisOf(p))+'</p>':'<p class="pending">'+esc(t("pending"))+'</p>')+'</section>'+
+      '<section class="sec" data-s><h4 class="mono">'+esc(t("dubTeam"))+'</h4><dl class="tech">'+dl(dub)+'</dl></section>'+
+      '<section class="sec" data-s><h4 class="mono">'+esc(t("tech"))+'</h4><dl class="tech">'+dl(tech)+'</dl></section>'+
+      '<div class="pager" data-s><button type="button" id="prevCard"><small class="mono">← '+esc(t("prev"))+'</small><b>'+esc(fullTitle(prev))+'</b></button>'+
+      '<button type="button" class="nx" id="nextCard"><small class="mono">'+esc(t("next"))+' →</small><b>'+esc(fullTitle(next))+'</b></button></div>'+
     '</div></div>';
 }
-
+function neighbors(p){
+  var list = currentList.indexOf(p)>=0 ? currentList : DATA, i = list.indexOf(p);
+  return {prev:list[(i-1+list.length)%list.length], next:list[(i+1)%list.length]};
+}
+function bindSheet(p){
+  var nb = neighbors(p);
+  $("#closeBtn").addEventListener("click", closeDetail);
+  $("#prevBtn").addEventListener("click", function(){ swapDetail(nb.prev.id,-1); });
+  $("#nextBtn").addEventListener("click", function(){ swapDetail(nb.next.id,1); });
+  $("#prevCard").addEventListener("click", function(){ swapDetail(nb.prev.id,-1); });
+  $("#nextCard").addEventListener("click", function(){ swapDetail(nb.next.id,1); });
+  $("#copyLink").addEventListener("click", function(){ copyText(location.href.split("#")[0]+"#"+p.id, t("copied")); });
+}
+function setGlow(p){ var src = posterURL(p,"w342"); $("#glow").style.backgroundImage = src ? 'url("'+src+'")' : 'none'; }
 function flip(el, from, to, reverse){
   var dx = from.left-to.left, dy = from.top-to.top, sx = from.width/to.width, sy = from.height/to.height;
   var a = {transform:"translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")",borderRadius:"6px"}, b = {transform:"none",borderRadius:"12px"};
   el.style.transformOrigin = "0 0";
   return el.animate(reverse?[b,a]:[a,b],{duration:reverse?480:640,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
 }
-
-function openDetail(id, card, push){
+function resetAnims(){ var d=$("#detail"); if(d.getAnimations) d.getAnimations({subtree:true}).forEach(function(a){a.cancel()}); }
+function staggerIn(d, delay){
+  d.querySelectorAll("[data-s]:not(.poster), .poster .links, .top").forEach(function(el,i){
+    el.animate([{opacity:0,transform:"translateY(26px)"},{opacity:1,transform:"none"}],{duration:620,delay:delay+i*55,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"});
+  });
+}
+function originEl(id){ return document.querySelector('.item[data-id="'+id+'"] .cover') || document.querySelector('.feat[data-id="'+id+'"] .cover'); }
+function openDetail(id, srcEl, push){
   var p = byId(id); if(!p || busy) return;
-  busy = true; openId = id; originCard = card || null;
+  busy = true; openId = id;
   var d = $("#detail");
-  if(d.getAnimations) d.getAnimations({subtree:true}).forEach(function(a){ a.cancel(); });
-  $("#sheet").innerHTML = sheetHTML(p);
-  var src = posterURL(p,"w342");
-  $("#glow").style.backgroundImage = src ? 'url("'+src+'")' : 'none';
+  resetAnims();
+  $("#sheet").innerHTML = sheetHTML(p); setGlow(p);
   d.classList.add("open"); d.setAttribute("aria-hidden","false"); d.scrollTop = 0;
   document.body.style.overflow = "hidden";
   bindSheet(p);
   if(push!==false){ try{ history.replaceState(null,"","#"+id) }catch(e){} }
-
   var done = function(){ busy = false; $("#closeBtn").focus({preventScroll:true}); };
   if(REDUCED || !d.animate){ done(); return; }
   d.querySelector(".shade").animate([{opacity:0},{opacity:1}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
   $("#glow").animate([{opacity:0},{opacity:.4}],{duration:900,easing:"ease-out"});
   var target = d.querySelector(".poster .cover");
-  var src0 = card && card.querySelector(".cover");
-  if(src0){
-    var r0 = src0.getBoundingClientRect();
-    src0.style.visibility = "hidden";
+  if(srcEl){
+    var r0 = srcEl.getBoundingClientRect(); srcEl.style.visibility = "hidden";
     flip(target, r0, target.getBoundingClientRect(), false);
   } else {
     target.animate([{opacity:0,transform:"scale(.92)"},{opacity:1,transform:"none"}],{duration:500,easing:"cubic-bezier(.2,.8,.2,1)"});
   }
-  var items = d.querySelectorAll("[data-s]:not(.poster), .poster .links, .close");
-  Array.prototype.forEach.call(items, function(el,i){
-    el.animate([{opacity:0,transform:"translateY(26px)"},{opacity:1,transform:"none"}],{duration:620,delay:160+i*55,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"});
-  });
+  staggerIn(d,160);
   setTimeout(done, 400);
 }
-
+function swapDetail(id, dir){
+  var p = byId(id); if(!p || busy) return;
+  busy = true;
+  var d = $("#detail"), sheet = $("#sheet");
+  var go = function(){
+    resetAnims();
+    document.querySelectorAll(".cover").forEach(function(c){ if(c.style.visibility==="hidden") c.style.visibility=""; });
+    openId = id; sheet.innerHTML = sheetHTML(p); setGlow(p); bindSheet(p); d.scrollTop = 0;
+    try{ history.replaceState(null,"","#"+id) }catch(e){}
+    if(!REDUCED && sheet.animate){
+      sheet.querySelector(".poster").animate([{opacity:0,transform:"translateX("+(dir*60)+"px) scale(.96)"},{opacity:1,transform:"none"}],{duration:560,easing:"cubic-bezier(.2,.8,.2,1)"});
+      $("#glow").animate([{opacity:0},{opacity:.4}],{duration:700,easing:"ease-out"});
+      staggerIn(d,80);
+    }
+    busy = false;
+  };
+  if(REDUCED || !sheet.animate){ go(); return; }
+  var a = sheet.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateX("+(-dir*40)+"px)"}],{duration:200,easing:"ease-in",fill:"forwards"});
+  a.onfinish = go;
+}
 function closeDetail(){
   if(!openId || busy) return;
   busy = true;
   var d = $("#detail"), id = openId;
-  var card = document.querySelector('.card[data-id="'+id+'"]');
   var finish = function(){
-    if(d.getAnimations) d.getAnimations({subtree:true}).forEach(function(a){ a.cancel(); });
+    resetAnims();
     d.classList.remove("open"); d.setAttribute("aria-hidden","true");
     document.body.style.overflow = "";
-    document.querySelectorAll(".card .cover").forEach(function(c){c.style.visibility=""});
+    document.querySelectorAll(".cover").forEach(function(c){ c.style.visibility=""; });
     try{ history.replaceState(null,"",location.pathname+location.search) }catch(e){}
     openId = null; busy = false;
-    if(card) card.focus({preventScroll:true});
+    var el = document.querySelector('.item[data-id="'+id+'"]'); if(el) el.focus({preventScroll:true});
   };
   if(REDUCED || !d.animate){ finish(); return; }
   var target = d.querySelector(".poster .cover");
-  var src0 = card && card.querySelector(".cover");
+  var src0 = originEl(id);
   var r0 = src0 && src0.getBoundingClientRect();
-  var visible = r0 && r0.bottom>0 && r0.top<innerHeight;
-  d.querySelectorAll("[data-s]:not(.poster), .poster .links, .close").forEach(function(el){
+  var visible = r0 && r0.bottom>64 && r0.top<innerHeight && r0.width>0;
+  d.querySelectorAll("[data-s]:not(.poster), .poster .links, .top").forEach(function(el){
     el.animate([{opacity:1},{opacity:0,transform:"translateY(12px)"}],{duration:220,easing:"ease-in",fill:"forwards"});
   });
   var anim;
-  if(visible){ anim = flip(target, r0, target.getBoundingClientRect(), true); }
+  if(visible){ src0.style.visibility="hidden"; anim = flip(target, r0, target.getBoundingClientRect(), true); }
   else { anim = target.animate([{opacity:1},{opacity:0,transform:"scale(.94)"}],{duration:300,fill:"forwards"}); }
   d.querySelector(".shade").animate([{opacity:1},{opacity:0}],{duration:460,delay:80,easing:"ease-in",fill:"forwards"});
   $("#glow").animate([{opacity:.4},{opacity:0}],{duration:360,fill:"forwards"});
   anim.onfinish = finish;
 }
 
-function bindSheet(p){
-  $("#closeBtn").addEventListener("click", closeDetail);
-}
-function refreshOpen(id){
-  render(false);
-  $("#sheet").innerHTML = sheetHTML(byId(id)); bindSheet(byId(id));
-  var c = document.querySelector('.card[data-id="'+id+'"] .cover'); if(c) c.style.visibility = "hidden";
-}
-function uploadCover(p, file){
-  if(!file) return;
-  var fr = new FileReader();
-  fr.onload = function(){
-    var img = new Image();
-    img.onload = function(){
-      var w = Math.min(520,img.width), h = Math.round(img.height*w/img.width);
-      var c = document.createElement("canvas"); c.width=w; c.height=h;
-      c.getContext("2d").drawImage(img,0,0,w,h);
-      storeSet("vm-cover-"+p.id, c.toDataURL("image/jpeg",.82));
-      refreshOpen(p.id);
-    };
-    img.src = fr.result;
-  };
-  fr.readAsDataURL(file);
-}
-
 /* ---------- arranque ---------- */
+function renderAll(animate){
+  applyTexts(); renderStats(false); renderRail(); renderChips(); renderYears(); renderContact();
+  document.querySelectorAll(".views button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-view")===state.view)); });
+  render(animate);
+}
 function init(){
-  var years = {}, kinds = {};
-  DATA.forEach(function(p){ if(p.dub) years[p.dub]=1; kinds[p.kind]=(kinds[p.kind]||0)+1; });
-  var ys = Object.keys(years).sort(function(a,b){return b-a});
-  $("#yearSel").innerHTML = '<option value="">Todos</option>'+ys.map(function(y){return '<option>'+y+'</option>'}).join("");
+  applyTexts(); renderStats(true); renderRail(); renderChips(); renderYears(); renderContact();
+  document.querySelectorAll(".views button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-view")===state.view)); });
 
-  var totalRoles = DATA.reduce(function(n,p){return n+p.roles.length},0);
-  $("#stats").innerHTML =
-    '<li><b data-n="'+DATA.length+'">'+DATA.length+'</b><span class="mono">Trabajos</span></li>'+
-    '<li><b data-n="'+(kinds.pelicula||0)+'">'+(kinds.pelicula||0)+'</b><span class="mono">Películas</span></li>'+
-    '<li><b data-n="'+(kinds.serie||0)+'">'+(kinds.serie||0)+'</b><span class="mono">Series</span></li>'+
-    '<li><b data-n="'+((kinds.animacion||0)+(kinds.documental||0))+'">'+((kinds.animacion||0)+(kinds.documental||0))+'</b><span class="mono">Animación y documental</span></li>'+
-    '<li><b class="years">'+ys[ys.length-1]+'–'+String(ys[0]).slice(2)+'</b><span class="mono">'+totalRoles+' intervenciones</span></li>';
-
-  $("#kindChips").innerHTML = KINDS.map(function(k,i){
-    var n = k[0] ? (kinds[k[0]]||0) : DATA.length;
-    return '<button class="chip" type="button" data-kind="'+k[0]+'" aria-pressed="'+(i===0)+'">'+k[1]+' <small>'+n+'</small></button>';
-  }).join("");
   $("#kindChips").addEventListener("click", function(e){
     var b = e.target.closest(".chip"); if(!b) return;
-    state.kind = b.getAttribute("data-kind");
-    document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", String(c===b)); });
-    render();
+    if(b.id==="rolesChip"){ state.roles = !state.roles; }
+    else { state.kind = b.getAttribute("data-kind"); }
+    renderChips(); render();
   });
   $("#yearSel").addEventListener("change", function(e){ state.year=e.target.value; render(); });
   $("#sortSel").addEventListener("change", function(e){ state.sort=e.target.value; render(); });
   var qt; $("#q").addEventListener("input", function(e){ clearTimeout(qt); qt=setTimeout(function(){ state.q=e.target.value; render(); },140); });
-  $("#grid").addEventListener("click", function(e){ var c=e.target.closest(".card"); if(c) openDetail(c.getAttribute("data-id"), c); });
-  $("#detail").addEventListener("click", function(e){ if(e.target.classList.contains("shade")||e.target.classList.contains("sheet")||e.target.id==="detail") closeDetail(); });
-  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDetail(); });
+  document.querySelector(".views").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    state.view = b.getAttribute("data-view");
+    try{ localStorage.setItem("vm-view", state.view) }catch(err){}
+    document.querySelectorAll(".views button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+    render();
+  });
+  document.querySelector(".lang").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    LANG = b.getAttribute("data-lang");
+    try{ localStorage.setItem("vm-lang", LANG) }catch(err){}
+    stopCurrent(); renderAll(false);
+  });
+  $("#results").addEventListener("click", function(e){ var c=e.target.closest(".item"); if(c) openDetail(c.getAttribute("data-id"), c.querySelector(".cover")); });
+  $("#rail").addEventListener("click", function(e){ var c=e.target.closest(".feat"); if(c) openDetail(c.getAttribute("data-id"), c.querySelector(".cover")); });
+  var step = function(dir){ var r=$("#rail"), card=r.querySelector(".feat"); var w = card ? card.getBoundingClientRect().width+16 : 300; r.scrollBy({left:dir*w, behavior:REDUCED?"auto":"smooth"}); };
+  $("#railPrev").addEventListener("click", function(){ step(-1); });
+  $("#railNext").addEventListener("click", function(){ step(1); });
+  $("#rail").addEventListener("keydown", function(e){ if(e.key==="ArrowRight"){ e.preventDefault(); step(1); } if(e.key==="ArrowLeft"){ e.preventDefault(); step(-1); } });
+  $("#years").addEventListener("click", function(e){
+    var tr0 = e.target.closest(".track"); if(!tr0) return;
+    if(e.target.closest(".pp")) toggleTrack(tr0);
+    else if(e.target.closest(".prog")) seek(tr0, e);
+  });
+  $("#years").addEventListener("keydown", function(e){
+    var pr = e.target.closest(".prog"); if(!pr || !audioEl) return;
+    if(e.key==="ArrowRight") audioEl.currentTime = Math.min(audioEl.duration||0, audioEl.currentTime+5);
+    if(e.key==="ArrowLeft") audioEl.currentTime = Math.max(0, audioEl.currentTime-5);
+  });
+  $("#detail").addEventListener("click", function(e){ if(e.target.classList.contains("shade")||e.target.id==="sheet"||e.target.id==="detail") closeDetail(); });
+  document.addEventListener("keydown", function(e){
+    if(!openId) return;
+    if(e.key==="Escape") closeDetail();
+    var p = byId(openId); if(!p) return;
+    if(e.key==="ArrowRight"){ swapDetail(neighbors(p).next.id,1); }
+    if(e.key==="ArrowLeft"){ swapDetail(neighbors(p).prev.id,-1); }
+  });
   $("#homeLink").addEventListener("click", function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:REDUCED?"auto":"smooth"}); });
 
-  /* ondas animadas y cifras que cuentan al cargar */
   if(!REDUCED){
-    document.querySelectorAll("#stats b[data-n]").forEach(function(b){ var n=+b.getAttribute("data-n"); b.textContent="0"; setTimeout(function(){countTo(b,n)},250); });
     var hl = document.querySelector(".hero-lock");
     if(hl && hl.animate){
       hl.querySelector(".mark").animate([{opacity:0,transform:"translateY(-24px) rotate(-8deg)"},{opacity:1,transform:"none"}],{duration:900,easing:"cubic-bezier(.2,.8,.2,1)"});
       hl.querySelector(".name").animate([{opacity:0,transform:"translateY(40px)"},{opacity:1,transform:"none"}],{duration:900,delay:120,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"});
-      hl.querySelector(".tag").animate([{opacity:0,letterSpacing:"1em"},{opacity:1,letterSpacing:getComputedStyle(hl.querySelector(".tag")).letterSpacing}],{duration:1100,delay:300,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"});
+      hl.querySelector(".tag").animate([{opacity:0,transform:"translateX(-20px)"},{opacity:1,transform:"none"}],{duration:900,delay:300,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"});
     }
   }
   render();
   var h = (location.hash||"").slice(1);
-  if(h && byId(h)) setTimeout(function(){ openDetail(h, document.querySelector('.card[data-id="'+h+'"]'), false); }, 300);
+  if(h && byId(h)) setTimeout(function(){ openDetail(h, null, false); }, 300);
 }
 init();
 </script>
