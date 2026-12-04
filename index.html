@@ -72,6 +72,8 @@ section.block{padding:var(--space) 0;border-top:1px solid var(--line)}
 .bar .lang{justify-self:end}
 .bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .bar .brand .mark{width:28px;height:auto}
+.bar .brand .bt{display:flex;flex-direction:column;gap:3px;line-height:1}
+.bar .brand .bt small{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .bar .brand b{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;font-size:20px;white-space:nowrap}
 .tabs{display:flex;justify-content:center;gap:4px;min-width:0}
 .tab-link{text-decoration:none;font-size:var(--fs-k);padding:10px 16px;border-radius:999px;color:var(--muted);white-space:nowrap;transition:color .2s,background .25s var(--ease)}
@@ -113,6 +115,11 @@ section.block{padding:var(--space) 0;border-top:1px solid var(--line)}
 .fc .btn.primary:hover{background:#d9d6d0}
 .fc .btn.ghost{background:rgba(120,120,120,.45);color:#fff}
 .fc .btn.ghost:hover{background:rgba(120,120,120,.3)}
+.fc-nav{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,20,20,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,border-color .2s,transform .2s var(--ease)}
+.fc-nav:hover{background:rgba(20,20,20,.75);border-color:rgba(255,255,255,.6)}
+.fc-nav:active{transform:translateY(-50%) scale(.94)}
+.fc-nav.prev{left:clamp(8px,2vw,28px)}
+.fc-nav.next{right:clamp(8px,2vw,28px)}
 .fc .dots{position:absolute;z-index:3;left:0;right:0;bottom:clamp(22px,4vh,40px)}
 .fc .dots .wrap{display:flex;gap:6px;align-items:center}
 .fc .dots button{width:22px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.35);padding:0;cursor:pointer;transition:background .3s,width .3s var(--ease)}
@@ -354,6 +361,8 @@ dl.tech dd{margin:0;overflow-wrap:anywhere}
   .fc::after{display:none}
   .fc .in{position:relative;bottom:auto;padding-bottom:8px}
   .fc .logo{max-height:90px}
+  .fc-nav{top:calc(31vw);width:40px;height:40px}
+  .fc-nav:active{transform:translateY(-50%) scale(.94)}
   .fc .dots{position:relative;bottom:auto;padding:10px 0 26px}
   .fc .dots .lbl{display:none}
 }
@@ -376,7 +385,7 @@ dl.tech dd{margin:0;overflow-wrap:anywhere}
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#portfolio" aria-label="Víctor Moral" id="homeLink"><svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><use href="#vm"/></svg><b>Víctor Moral</b></a>
+    <a class="brand" href="#portfolio" aria-label="Víctor Moral" id="homeLink"><svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><use href="#vm"/></svg><span class="bt"><b>Víctor Moral</b><small class="mono" data-i="tag"></small></span></a>
     <nav class="tabs" aria-label="Secciones">
       <a class="tab-link mono" href="#portfolio" data-tab="portfolio" data-i="tPortfolio"></a>
       <a class="tab-link mono" href="#muestras" data-tab="muestras" data-i="tVoice"></a>
@@ -392,6 +401,8 @@ dl.tech dd{margin:0;overflow-wrap:anywhere}
 <div class="tab" data-tab="portfolio">
 <section class="fc" id="fc" aria-roledescription="carrusel" aria-label="Últimas incorporaciones">
   <div class="bd" id="bdA"></div><div class="bd out" id="bdB"></div>
+  <button type="button" class="fc-nav prev" data-fcnav="-1" aria-label="Anterior"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="fc-nav next" data-fcnav="1" aria-label="Siguiente"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="in"><div class="wrap"><div class="txt" id="fcIn"></div></div></div>
   <div class="dots"><div class="wrap"><span id="dots" style="display:flex;gap:6px" role="group" aria-label="Últimas incorporaciones"></span><span class="lbl mono" id="fcLbl"></span></div></div>
 </section>
@@ -1200,7 +1211,7 @@ function fcHTML(p){
     '<p class="meta"><span class="new">'+esc(t("fcNew"))+'</span><span>'+p.dub+'</span><span class="badge">'+esc(kindLabel(p.kind))+'</span>'+(p.season?'<span>'+esc(tr(p.season))+'</span>':'')+(p.platform?'<span>'+esc(plat(p))+'</span>':'')+'</p>'+
     '<p class="myrole"><span class="dot">'+MIC+'</span><span><b>'+esc(t("fcMy"))+':</b> '+esc(roleTxt)+(vo && vo!==roleTxt && n.some(function(r){return r.a && tr(r.c).replace(/\s*\(\d+x\d+\)$/,"")!==r.a;}) ?' · '+esc(t("voiceOf").toLowerCase())+' '+esc(vo):'')+'</span></p>'+
     (synopsisOf(p)?'<p class="syn">'+esc(synopsisOf(p))+'</p>':'')+
-    '<div class="btns"><button class="btn primary" type="button" data-fcopen="'+p.id+'">'+INFO+esc(t("fcSee"))+'</button><a class="btn ghost" href="#muestras" data-tab="muestras">'+MIC+esc(t("fcHear"))+'</a></div>';
+    '<div class="btns"><button class="btn primary" type="button" data-fcopen="'+p.id+'">'+INFO+esc(t("fcSee"))+'</button></div>';
 }
 function showFc(i, animate){
   if(!fcList.length) return;
@@ -1311,6 +1322,7 @@ function init(){
 
   $("#fc").addEventListener("click", function(e){
     var d = e.target.closest("#dots button"); if(d){ showFc(+d.getAttribute("data-k")); startFc(); return; }
+    var nv = e.target.closest("[data-fcnav]"); if(nv){ showFc(fcIdx+ +nv.getAttribute("data-fcnav")); startFc(); return; }
     var o = e.target.closest("[data-fcopen]"); if(o){ openDetail(o.getAttribute("data-fcopen"), null); return; }
     var g = e.target.closest("a[data-tab]"); if(g){ e.preventDefault(); try{ history.pushState(null,"","#"+g.getAttribute("data-tab")) }catch(err){} showTab(g.getAttribute("data-tab")); }
   });
