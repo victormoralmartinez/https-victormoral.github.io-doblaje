@@ -72,7 +72,7 @@ section.block{padding:var(--space) 0;border-top:1px solid var(--line)}
 .bar .lang{justify-self:end}
 .bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .bar .brand .mark{width:28px;height:auto}
-.bar .brand .bt{display:flex;flex-direction:column;gap:3px;line-height:1}
+.bar .brand .bt{display:flex;flex-direction:column;gap:7px;line-height:1}
 .bar .brand .bt small{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .bar .brand b{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;font-size:20px;white-space:nowrap}
 .tabs{display:flex;justify-content:center;gap:4px;min-width:0}
@@ -229,13 +229,14 @@ main{padding:var(--space) 0}
 .vthumb:hover .vplay,.vthumb:focus-visible .vplay{transform:scale(1.1)}
 .vthumb .vdur{position:absolute;right:10px;bottom:10px;background:rgba(20,20,20,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:11px;letter-spacing:.1em;padding:4px 8px;border-radius:999px;color:var(--text)}
 .vthumb .vdur:empty{display:none}
-.vm{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);background:rgba(8,8,8,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vm{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);background:rgba(8,8,8,.96)}
 .vm.open{display:flex}
 .vm-in{width:min(1200px,100%);display:flex;flex-direction:column;gap:12px}
 .vm-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .vm-head .vt{min-width:0}
 .vm-head b{display:block;font-family:var(--font-display);font-weight:800;letter-spacing:-.03em;font-size:clamp(17px,1.8vw,24px);line-height:1.1;overflow-wrap:anywhere}
 .vm-head small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.vm-head small:empty{display:none}
 .vm-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:transform .25s var(--ease),background .2s,color .2s,border-color .2s}
 .vm-x:hover{transform:rotate(90deg);background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .vp{position:relative;width:min(100%,calc((100vh - 140px)*16/9));margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none}
@@ -598,7 +599,7 @@ var CONTACT = {
 var MUESTRAS = [
   { id: "2026",     titulo: { es: "2026",            en: "2026" },             items: [] },
   { id: "anterior", titulo: { es: "2025 y anterior", en: "2025 and earlier" }, items: [
-    { title: "Muestra de voz 2025", detail: "Selección de trabajos en vídeo", file: "video/muestra-voz-2025.mp4", poster: "video/muestra-voz-2025.jpg" }
+    { title: "Muestra de voz 2025", file: "video/muestra-voz-2025.mp4?v=2", poster: "video/muestra-voz-2025.jpg" }
   ] }
 ];
 
@@ -1037,11 +1038,11 @@ function renderYears(){
       var bars = ""; for(var i=0;i<56;i++){ bars += '<i style="height:'+(18+((i*37+11)%78))+'%"></i>'; }
       return '<div class="ycard soon"><div class="yh"><b>'+esc(label)+'</b><span class="mono">'+esc(t("vSoon"))+'</span></div><div class="soon-w" aria-hidden="true">'+bars+'</div><p>'+esc(t("vSoonText"))+'</p></div>';
     }
-    return '<div class="ycard"><div class="yh"><b>'+esc(label)+'</b><span class="mono">'+y.items.length+' '+esc(t(y.items.length===1?"vOne":"vMany"))+'</span></div>'+
+    return '<div class="ycard"><div class="yh"><b>'+esc(label)+'</b></div>'+
       y.items.map(function(it,i){
         if(isVideo(it)){
           return '<div class="vid"><button type="button" class="vthumb" data-yi="'+yi+'" data-ii="'+i+'" data-src="'+esc(it.file)+'" aria-label="'+esc(t("vpOpen")+": "+it.title)+'">'+(it.poster?'<img src="'+esc(it.poster)+'" alt="" loading="lazy">':'')+'<span class="vplay">'+PLAY.replace('width="16" height="16"','width="28" height="28"')+'</span><span class="vdur mono"></span></button>'+
-            '<p class="tt">'+esc(it.title)+'</p>'+(it.detail?'<p class="td">'+esc(it.detail)+'</p>':'')+'</div>';
+            '</div>';
         }
         var bars=""; for(var j=0;j<48;j++){ bars += '<i style="height:'+(25+((j*53+i*17)%75))+'%"></i>'; }
         return '<div class="track" data-src="'+esc(it.file)+'"><button class="pp" type="button" aria-label="'+esc(t("play")+": "+it.title)+'">'+PLAY+'</button>'+
