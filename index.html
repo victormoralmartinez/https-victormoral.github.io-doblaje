@@ -980,10 +980,16 @@ function applyTexts(){
 function yearsList(){ var y={}; DATA.forEach(function(p){ if(p.dub) y[p.dub]=1; }); return Object.keys(y).sort(function(a,b){return b-a}); }
 
 /* ---------- cifras ---------- */
+/* Para las cifras, la animación cuenta como película o serie según su formato. */
+function statKind(p){
+  if(p.kind==="documental") return "documental";
+  if(p.kind==="animacion") return /pel[ií]cula|largometraje|film/i.test(p.format||"") ? "pelicula" : "serie";
+  return p.kind==="pelicula" ? "pelicula" : "serie";
+}
 function renderStats(first){
-  var kinds={}; DATA.forEach(function(p){ kinds[p.kind]=(kinds[p.kind]||0)+1; });
+  var kinds={}; DATA.forEach(function(p){ var k=statKind(p); kinds[k]=(kinds[k]||0)+1; });
   var ys = yearsList(), total = DATA.reduce(function(n,p){return n+p.roles.length},0);
-  var items = [[DATA.length,t("sWorks")],[kinds.pelicula||0,t("sFilms")],[kinds.serie||0,t("sSeries")],[(kinds.animacion||0)+(kinds.documental||0),t("sAnim")]];
+  var items = [[DATA.length,t("sWorks")],[kinds.pelicula||0,t("sFilms")],[kinds.serie||0,t("sSeries")],[kinds.documental||0,t("kDoc")]];
   $("#stats").innerHTML = items.map(function(x){ return '<li><b data-n="'+x[0]+'">'+x[0]+'</b><span class="mono">'+esc(x[1])+'</span></li>'; }).join("")+
     '<li><b class="years">'+ys[ys.length-1]+'–'+String(ys[0]).slice(2)+'</b><span class="mono">'+total+' '+esc(t("sRoles"))+'</span></li>';
   if(first && !REDUCED) document.querySelectorAll("#stats b[data-n]").forEach(function(b){ var n=+b.getAttribute("data-n"); b.textContent="0"; setTimeout(function(){countTo(b,n)},250); });
