@@ -614,6 +614,11 @@ var MUESTRAS = [
 
 
 var DATA = [
+ { id:"cartas", title:"Las cartas de la vida", orig:"Doing Life", kind:"pelicula", format:"Película",
+   year:2026, dub:2026, platform:"Netflix", country:"Estados Unidos", runtime:"1 h 52 min", genres:["Drama","Romance"], release:"2 de octubre de 2026",
+   credits:[["Dirección y guion","Tyler Perry"],["Reparto","Naomi Baker, Jay Reeves, Tamberla Perry, Karen Obilom"],["Producción","Tyler Perry, Angi Bones y Tony L. Strickland"]],
+   synopsis:"A través de emotivas cartas, una madre soltera y un recluso forjan un vínculo que da paso a la redención, a la esperanza y a un amor improbable.",
+   roles:[{c:"Voces Adicionales",a:null}] },
  { id:"remesa", title:"La remesa mala", season:"2ª temporada", orig:"Star Wars: The Bad Batch", kind:"animacion", format:"Serie animada",
    year:2023, dub:2022, platform:"Disney+", country:"Estados Unidos", runtime:"16 episodios", genres:["Ciencia ficción","Acción","Animación"],
    credits:[["Desarrollo","Jennifer Corbett"],["Producción","Lucasfilm Animation"]],
@@ -674,6 +679,16 @@ var DATA = [
    credits:[["Obra original","Kōhei Horikoshi"],["Arcos","Guerra de Liberación Paranormal y Héroe Oscuro"]],
    synopsis:"Con Tomura Shigaraki al frente, el antiguo Ejército de Liberación pasa a ser el Frente de Liberación Paranormal. Los alumnos se unen a los héroes profesionales en una guerra abierta contra los villanos.",
    roles:[{c:"Voces Adicionales",a:null}] },
+ { id:"mha7", title:"My Hero Academia", season:"7ª temporada", orig:"Boku no Hero Academia", kind:"animacion", format:"Anime",
+   year:2024, dub:2026, platform:"Crunchyroll", country:"Japón", runtime:"21 episodios", genres:["Anime","Acción","Superhéroes"], release:"4 de mayo de 2024",
+   credits:[["Obra original","Kōhei Horikoshi"],["Arcos","Star and Stripe y Guerra Final"]],
+   synopsis:"Ante una amenaza cada vez mayor de All For One y Shigaraki, All Might pide ayuda al resto del mundo. Star and Stripe, la heroína número uno de Estados Unidos, vuela hacia Japón sin esperar la autorización de su gobierno y se encuentra a Shigaraki esperándola en mitad de su ruta.",
+   roles:[{c:"Voces Adicionales",a:null}] },
+ { id:"mha8", title:"My Hero Academia", season:"8ª temporada", orig:"Boku no Hero Academia Final Season", kind:"animacion", format:"Anime",
+   year:2025, dub:2026, platform:"Crunchyroll", country:"Japón", runtime:"11 episodios", genres:["Anime","Acción","Superhéroes"], release:"4 de octubre de 2025",
+   credits:[["Obra original","Kōhei Horikoshi"],["Arcos","Guerra Final"]],
+   synopsis:"Temporada final del anime. Continúa la feroz batalla entre All Might, con su armadura, y All For One, con el desenlace de la guerra entre héroes y villanos.",
+   roles:[{c:"Voces Adicionales",a:null}] },
  { id:"trabajo", title:"Un trabajo maldito", orig:"Kkul-alba", kind:"serie", format:"Serie",
    year:2026, dub:2026, platform:"Netflix", country:"Corea del Sur", runtime:"≈ 40 min por episodio", genres:["Ciencia ficción","Fantasía","Suspense"],
    credits:[["Reparto","Lee Jae-wook, Go Min-si, Lee Hee-jun"]],
@@ -720,6 +735,9 @@ var TMDB = {
  "72horas":["/enkyq1gVdQqWaCyAFjFIxjlKvNW.jpg","movie",949838],
  susurran:["/63n3rBWRs9Bvlo0nJ8oP2ayuusA.jpg","movie",860508],
  mha:["/jd3miN11YtgoWH6sZQmLskEBuUd.jpg","tv",65930],
+ mha7:["/6yQKyw3BNw9kSKsP6SRrXqsUpNe.jpg","tv","65930/season/7"],
+ mha8:["/ifrKsNiY7xYejW8vFvGKp626Qe8.jpg","tv","65930/season/8"],
+ cartas:["/oGZkPxg5NqALN7OJbm9DuPOIVEJ.jpg","movie",1458857],
  trabajo:["/vxXNPQjCZkdTWmXZEkgxVVrftex.jpg","tv",289517],
  hidden:["/wqwDKolEd9lhrPGWwqTCpwJc2aT.jpg","movie",457332],
  juego:["/f9DEQQTeNPLBQvy40AGdcoD3hGE.jpg","movie",910571],
@@ -741,6 +759,7 @@ var LINKS = {
  "72horas":["Ver ficha en SensaCine","https://www.sensacine.com/peliculas/pelicula-1000021797/"],
  susurran:["Ver ficha en SensaCine","https://www.sensacine.com/peliculas/pelicula-1000019559/"],
  mha:["Ver ficha en MyAnimeList","https://myanimelist.net/anime/49918"],
+ cartas:["Ver en Netflix","https://www.netflix.com/title/82023496"],
  trabajo:["Ver ficha en SensaCine","https://www.sensacine.com.mx/series/serie-1000002545/"],
  hidden:["Ver en Netflix","https://www.netflix.com/title/81322579"],
  juego:["Ver ficha en MUBI","https://mubi.com/films/364294"],
@@ -768,6 +787,9 @@ var DUB = {
  cuatro:{ed:76587, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Raquel da Silva", aj:"Bruno Jordá", dist:"Netflix España"},
  "72horas":{ed:76944, studio:"International Sound Studio", dir:"Manuel García Guevara", tr:"Juan Vera Conesa", aj:"Manuel García Guevara", dist:"Netflix España"},
  susurran:{ed:77153, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Begoña Martínez", aj:"Bruno Jordá", dist:"Netflix España"},
+ mha7:{ed:77340, studio:null, dir:"Jordi Navarro (Naro)", tr:"Jordi Navarro (Naro)", aj:"Jordi Navarro (Naro)", dist:"Crunchyroll España"},
+ mha8:{ed:77343, studio:null, dir:"Jordi Navarro (Naro)", tr:"Jordi Navarro (Naro)", aj:"Jordi Navarro (Naro)", dist:"Crunchyroll España"},
+ cartas:{ed:77577, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Dani Solé", aj:"Bruno Jordá", dist:"Netflix España"},
  mha:{ed:76856, studio:null, dir:"Jordi Navarro (Naro)", tr:"Jordi Navarro (Naro)", aj:"Jordi Navarro (Naro)", dist:"Crunchyroll España"},
  trabajo:{ed:77580, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Magdalena Sánchez Álvarez", aj:"Bruno Jordá", dist:"Netflix España"},
  hidden:{ed:69408, studio:"International Sound Studio", dir:"Bruno Jordá", tr:"Olga Parera", aj:"Bruno Jordá", dist:"Netflix España"},
@@ -792,6 +814,9 @@ var EN = {
  cuatro:{title:"The Four Seasons", synopsis:"After Nick's death, the group of friends resumes its trips through the year, this time heading to Italy, and wonders how to move on without him."},
  "72horas":{title:"72 Hours", synopsis:"A 40-year-old advertising executive with a stalled career is added by mistake to a group chat of twenty-somethings and ends up at a bachelor party in Miami trying to save his job."},
  susurran:{title:"The Whisper Man", synopsis:"A detective returns to a case he thought was closed when a possible copycat of a serial killer appears, and he begins to fear the story never really ended."},
+ mha7:{title:"My Hero Academia", synopsis:"With the threat of All For One and Shigaraki greater than ever, All Might asks the rest of the world for help. Star and Stripe, the number one hero in the United States, flies to Japan without waiting for her government's approval and finds Shigaraki waiting for her in the middle of her flight path."},
+ mha8:{title:"My Hero Academia", synopsis:"The final season of the anime. The fierce battle between Armored All Might and All For One continues, bringing the war between heroes and villains to its conclusion."},
+ cartas:{title:"Doing Life", synopsis:"A single mother and an incarcerated man forge an unlikely bond through heartfelt letters, unlocking a door to redemption, hope and love against all odds."},
  mha:{title:"My Hero Academia", synopsis:"Led by Tomura Shigaraki, the former Liberation Army becomes the Paranormal Liberation Front. The students join the pro heroes in an all-out war against the villains."},
  trabajo:{title:"Un trabajo maldito", synopsis:"Hyuk-jun, drowning in debt, takes a job at an employment agency that promises big money for a few hours' work. But the agency run by the mysterious Mr. S is unlike any other, and its jobs feel like nightmares."},
  hidden:{title:"Hidden Strike", synopsis:"Two former special-forces soldiers must escort a group of civilians along Baghdad's “Highway of Death” to the Green Zone, and discover that the attack against them hides a multimillion-dollar oil heist."},
@@ -805,17 +830,17 @@ var MAP_EN = {
  /* formatos */
  "Película":"Film","Serie":"Series","Miniserie":"Miniseries","Serie animada":"Animated series","Serie antológica":"Anthology series","Documental":"Documentary","Anime":"Anime","Serie de TV":"TV series","Serie animada para adultos":"Adult animated series",
  /* géneros */
- "Ciencia ficción":"Sci-fi","Acción":"Action","Animación":"Animation","Deporte":"Sports","Fórmula 1":"Formula 1","Thriller":"Thriller","Drama":"Drama","Biográfico":"Biopic","Crimen":"Crime","Judicial":"Legal","Terror":"Horror","Suspense":"Suspense","Comedia":"Comedy","Superhéroes":"Superheroes","Fantasía":"Fantasy","Aventuras":"Adventure","Familiar":"Family","Comedia dramática":"Dramedy",
+ "Ciencia ficción":"Sci-fi","Acción":"Action","Animación":"Animation","Deporte":"Sports","Fórmula 1":"Formula 1","Thriller":"Thriller","Drama":"Drama","Biográfico":"Biopic","Crimen":"Crime","Judicial":"Legal","Terror":"Horror","Suspense":"Suspense","Comedia":"Comedy","Superhéroes":"Superheroes","Fantasía":"Fantasy","Aventuras":"Adventure","Familiar":"Family","Comedia dramática":"Dramedy","Romance":"Romance",
  /* créditos */
  "Desarrollo":"Developed by","Producción":"Production","Dirección":"Directed by","Guion":"Written by","Reparto":"Cast","Productora":"Production company","Creación":"Created by","Producción ejecutiva":"Executive producers","Basada en":"Based on","Reparto original":"Original cast","Obra original":"Original work","Arcos":"Story arcs","Dirección y guion":"Written and directed by","Festival":"Festival",
  /* valores */
- "la serie británica de Jimmy McGovern":"the British series by Jimmy McGovern","la película de 1981":"the 1981 film","la novela de Alex North (2019)":"the novel by Alex North (2019)","Guerra de Liberación Paranormal y Héroe Oscuro":"Paranormal Liberation War and Dark Hero","Luke Pearson, a partir de sus novelas gráficas":"Luke Pearson, based on his graphic novels","Taffy Brodesser-Akner, a partir de su novela":"Taffy Brodesser-Akner, based on her novel","Valerie Faris y Jonathan Dayton, entre otros":"Valerie Faris, Jonathan Dayton and others",
+ "la serie británica de Jimmy McGovern":"the British series by Jimmy McGovern","la película de 1981":"the 1981 film","la novela de Alex North (2019)":"the novel by Alex North (2019)","Guerra de Liberación Paranormal y Héroe Oscuro":"Paranormal Liberation War and Dark Hero","Star and Stripe y Guerra Final":"Star and Stripe and Final War","Guerra Final":"Final War","Naomi Baker, Jay Reeves, Tamberla Perry, Karen Obilom":"Naomi Baker, Jay Reeves, Tamberla Perry, Karen Obilom","Tyler Perry, Angi Bones y Tony L. Strickland":"Tyler Perry, Angi Bones and Tony L. Strickland","Luke Pearson, a partir de sus novelas gráficas":"Luke Pearson, based on his graphic novels","Taffy Brodesser-Akner, a partir de su novela":"Taffy Brodesser-Akner, based on her novel","Valerie Faris y Jonathan Dayton, entre otros":"Valerie Faris, Jonathan Dayton and others",
  /* plataformas */
  "Cines":"In theaters","Disney+ (FX en Hulu)":"Disney+ (FX on Hulu)",
  /* personajes */
  "Voces Adicionales":"Additional Voices","Soldado clon 4 (2x02)":"Clone trooper 4 (2x02)","Portero":"Doorman","Fiscal Halloway (1x15)":"Prosecutor Halloway (1x15)",
  /* temporadas */
- "1ª temporada":"Season 1","2ª temporada":"Season 2","3ª temporada":"Season 3","6ª temporada":"Season 6"
+ "1ª temporada":"Season 1","2ª temporada":"Season 2","3ª temporada":"Season 3","6ª temporada":"Season 6","7ª temporada":"Season 7","8ª temporada":"Season 8"
 };
 var COUNTRY_EN = {"Estados Unidos":"United States","Alemania":"Germany","Brasil":"Brazil","Francia":"France","Japón":"Japan","Corea del Sur":"South Korea","China":"China","Reino Unido":"United Kingdom","Canadá":"Canada"};
 var MONTHS = {enero:"January",febrero:"February",marzo:"March",abril:"April",mayo:"May",junio:"June",julio:"July",agosto:"August",septiembre:"September",octubre:"October",noviembre:"November",diciembre:"December"};
@@ -1421,7 +1446,7 @@ function closeDetail(){
   anim.onfinish = finish;
 }
 
-var ART = {"72horas": ["/hL5EIk48251OXlbIbRJq3yaBHk8.jpg", "/dstq6iwyesaD9Hx4SC8nQOYhJEl.png", "/8lXCGyMGP5ZWDHMVM7NIYoYKLLf.png"], "accused": ["/daVf1WxVes9ZaC6jToZgq9ulqEz.jpg", null, "/nffY8zAgnAlYVVhNAWIrx42Tiq6.png"], "algoterrible": ["/tsatObfXdVBtYmHkjdBEKzKzyNB.jpg", "/7ZOGTestNuUgWxN4Gv1enOXAQ75.png", "/rQhqxVdMR2WWvjpz6JFr1ClBbNd.png"], "celo": ["/zaDTnGcq3F5LocdmHJLP3Mf0kII.jpg", "/AdVBYY2SOhWJHzPRjyu0tqZdH6q.png", "/wFHYTkN4ihbNrjV67WFzqcLQ0bB.png"], "cuatro": ["/xJATsbyFLf4LMtJBOco08RNxqPE.jpg", "/p5V0jGN8wxl02ZeZrp9YZXy7BW.png", "/noP2c0BcIm57n3J3yMr9BintSvw.png"], "fleishman": ["/x9OGgP3B6xKFuD5Lu8fCyMRLLQl.jpg", "/xcxxgF4WwLgTqtPn4tCcfZec8ig.png", "/8PY8UXnLWg8U7hirRLyDrYY2MXN.png"], "hidden": ["/hld8bMSwbjLGTLTgMKai6OfSSwJ.jpg", "/UkOuelsjrz36RpZTBWnPw0xE8w.png", "/nhb8EW52MKVyGAc9FLlSpJbzcRy.png"], "hilda": ["/x5YFTfPDug6eF76vVuDnbaoNVQK.jpg", null, "/pnyeock2yzvJOjW2rYhi0CORSZy.png"], "juego": ["/50Wq7fY21obXVRICuljdlSigWvH.jpg", "/alhBmGBeCbuidOZDt1G8Zpp7fvb.png", "/pf9kt6e9vTGwOrxAbfaBi76hgTl.png"], "mha": ["/3ILMlmC30QUnYkY3XEBOyJ82Dqu.jpg", null, "/ztteKox6S97uwEuEF2lsaFxaJmg.png"], "ojo": ["/uHESULlKh7VSc0MRcqfyIf9Alk4.jpg", "/iHjqGM2bWHah78HnTMGjzHTnPWY.png", "/jMqazdEIrCMspwipesJ2xINbkVE.png"], "profe": ["/caabnbe4QJ5ZvJipH4cssFkbzwc.jpg", null, "/4hIUjsuPsNusla53s4nMx2M6C8R.png"], "remesa": ["/sjxtIUCWR74yPPcZFfTsToepfWm.jpg", "/rKQFWam6H2Ui632SdqSYEP6iQJg.png", "/h48Wu26sOqaghpvcwSmqncZibvg.png"], "schumacher": ["/8ADvnUHcEyt2247A1EL9WK4IdMI.jpg", null, "/6Pe5edu21xxE8hkgKPsDHRDicTL.png"], "senna": ["/pP9Or3dN8k0go1G2OSldcwBpUFO.jpg", null, "/mcSHjhaOzKbq1QKcazBxkY1lrvI.png"], "shelter": ["/nHxWyy18SvAZ8jJeemtS8k1UNjM.jpg", "/4aJSEtbWNfxDln2TxfZWirMPrwC.png", "/zchqDgpHNOVe1sZmfRPuBxBnJKd.png"], "susurran": ["/uauoVKKCkNA9iWjgJCL8TdSfLf5.jpg", "/bCkYiV6UhlKTdpygiQVpgdAD0LQ.png", "/j8Wy7e1yuJfTsC3LU0nAQKV44RJ.png"], "trabajo": ["/gWedDgBsZkuOho2qe3q2sTQmbpO.jpg", "/rg86wuCkOY2byyJhddoTfiGT6K0.png", "/1wVxk49iyCidvtAv86qtMNj6sN8.png"]};
+var ART = {"72horas": ["/hL5EIk48251OXlbIbRJq3yaBHk8.jpg", "/dstq6iwyesaD9Hx4SC8nQOYhJEl.png", "/8lXCGyMGP5ZWDHMVM7NIYoYKLLf.png"], "accused": ["/daVf1WxVes9ZaC6jToZgq9ulqEz.jpg", null, "/nffY8zAgnAlYVVhNAWIrx42Tiq6.png"], "algoterrible": ["/tsatObfXdVBtYmHkjdBEKzKzyNB.jpg", "/7ZOGTestNuUgWxN4Gv1enOXAQ75.png", "/rQhqxVdMR2WWvjpz6JFr1ClBbNd.png"], "celo": ["/zaDTnGcq3F5LocdmHJLP3Mf0kII.jpg", "/AdVBYY2SOhWJHzPRjyu0tqZdH6q.png", "/wFHYTkN4ihbNrjV67WFzqcLQ0bB.png"], "cuatro": ["/xJATsbyFLf4LMtJBOco08RNxqPE.jpg", "/p5V0jGN8wxl02ZeZrp9YZXy7BW.png", "/noP2c0BcIm57n3J3yMr9BintSvw.png"], "fleishman": ["/x9OGgP3B6xKFuD5Lu8fCyMRLLQl.jpg", "/xcxxgF4WwLgTqtPn4tCcfZec8ig.png", "/8PY8UXnLWg8U7hirRLyDrYY2MXN.png"], "hidden": ["/hld8bMSwbjLGTLTgMKai6OfSSwJ.jpg", "/UkOuelsjrz36RpZTBWnPw0xE8w.png", "/nhb8EW52MKVyGAc9FLlSpJbzcRy.png"], "hilda": ["/x5YFTfPDug6eF76vVuDnbaoNVQK.jpg", null, "/pnyeock2yzvJOjW2rYhi0CORSZy.png"], "juego": ["/50Wq7fY21obXVRICuljdlSigWvH.jpg", "/alhBmGBeCbuidOZDt1G8Zpp7fvb.png", "/pf9kt6e9vTGwOrxAbfaBi76hgTl.png"], "mha": ["/3ILMlmC30QUnYkY3XEBOyJ82Dqu.jpg", null, "/ztteKox6S97uwEuEF2lsaFxaJmg.png"], "mha7": ["/3ILMlmC30QUnYkY3XEBOyJ82Dqu.jpg", null, "/ztteKox6S97uwEuEF2lsaFxaJmg.png"], "mha8": ["/3ILMlmC30QUnYkY3XEBOyJ82Dqu.jpg", null, "/ztteKox6S97uwEuEF2lsaFxaJmg.png"], "cartas": ["/nDScZ6YR2nfNCeK5bmJ1ujb355b.jpg", "/zMSLBsrkEnP2BbNSd2725MCaXvJ.png", "/zMSLBsrkEnP2BbNSd2725MCaXvJ.png"], "ojo": ["/uHESULlKh7VSc0MRcqfyIf9Alk4.jpg", "/iHjqGM2bWHah78HnTMGjzHTnPWY.png", "/jMqazdEIrCMspwipesJ2xINbkVE.png"], "profe": ["/caabnbe4QJ5ZvJipH4cssFkbzwc.jpg", null, "/4hIUjsuPsNusla53s4nMx2M6C8R.png"], "remesa": ["/sjxtIUCWR74yPPcZFfTsToepfWm.jpg", "/rKQFWam6H2Ui632SdqSYEP6iQJg.png", "/h48Wu26sOqaghpvcwSmqncZibvg.png"], "schumacher": ["/8ADvnUHcEyt2247A1EL9WK4IdMI.jpg", null, "/6Pe5edu21xxE8hkgKPsDHRDicTL.png"], "senna": ["/pP9Or3dN8k0go1G2OSldcwBpUFO.jpg", null, "/mcSHjhaOzKbq1QKcazBxkY1lrvI.png"], "shelter": ["/nHxWyy18SvAZ8jJeemtS8k1UNjM.jpg", "/4aJSEtbWNfxDln2TxfZWirMPrwC.png", "/zchqDgpHNOVe1sZmfRPuBxBnJKd.png"], "susurran": ["/uauoVKKCkNA9iWjgJCL8TdSfLf5.jpg", "/bCkYiV6UhlKTdpygiQVpgdAD0LQ.png", "/j8Wy7e1yuJfTsC3LU0nAQKV44RJ.png"], "trabajo": ["/gWedDgBsZkuOho2qe3q2sTQmbpO.jpg", "/rg86wuCkOY2byyJhddoTfiGT6K0.png", "/1wVxk49iyCidvtAv86qtMNj6sN8.png"]};
 var MIC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 var INFO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
 /* ---------- carrusel de últimas incorporaciones ---------- */
